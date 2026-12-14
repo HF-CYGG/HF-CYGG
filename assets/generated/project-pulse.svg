@@ -36,26 +36,26 @@
   <text class="title" x="20" y="30">Project pulse</text>
   <text class="meta" x="540" y="30" text-anchor="end">last 10 commits / repo</text>
   <rect class="divider" x="20" y="44" width="520" height="1" />
-  <text class="project" x="20" y="70">Y-Link</text>
+  <text class="project" x="20" y="70">Dawn-Course</text>
   <rect class="track" x="150" y="61" width="168" height="7" rx="3.5" />
   <rect class="bar" x="150" y="61" width="168" height="7" rx="3.5" />
   <text class="muted" x="330" y="70">10 commits</text>
-  <text class="meta" x="540" y="70" text-anchor="end">2026-11-22</text>
-  <text class="project" x="20" y="100">LumaSR</text>
+  <text class="meta" x="540" y="70" text-anchor="end">2026-12-14</text>
+  <text class="project" x="20" y="100">Y-Link</text>
   <rect class="track" x="150" y="91" width="168" height="7" rx="3.5" />
   <rect class="bar" x="150" y="91" width="168" height="7" rx="3.5" />
   <text class="muted" x="330" y="100">10 commits</text>
-  <text class="meta" x="540" y="100" text-anchor="end">2026-10-26</text>
-  <text class="project" x="20" y="130">EquipTrack</text>
+  <text class="meta" x="540" y="100" text-anchor="end">2026-11-22</text>
+  <text class="project" x="20" y="130">LumaSR</text>
   <rect class="track" x="150" y="121" width="168" height="7" rx="3.5" />
   <rect class="bar" x="150" y="121" width="168" height="7" rx="3.5" />
   <text class="muted" x="330" y="130">10 commits</text>
-  <text class="meta" x="540" y="130" text-anchor="end">2026-09-10</text>
-  <text class="project" x="20" y="160">Dawn-Course</text>
+  <text class="meta" x="540" y="130" text-anchor="end">2026-10-26</text>
+  <text class="project" x="20" y="160">EquipTrack</text>
   <rect class="track" x="150" y="151" width="168" height="7" rx="3.5" />
   <rect class="bar" x="150" y="151" width="168" height="7" rx="3.5" />
   <text class="muted" x="330" y="160">10 commits</text>
-  <text class="meta" x="540" y="160" text-anchor="end">2026-09-05</text>
+  <text class="meta" x="540" y="160" text-anchor="end">2026-09-10</text>
   <text class="project" x="20" y="190">InfraCount</text>
   <rect class="track" x="150" y="181" width="168" height="7" rx="3.5" />
   <rect class="bar" x="150" y="181" width="17" height="7" rx="3.5" />
@@ -66,5 +66,5 @@
   <rect class="bar" x="150" y="211" width="50" height="7" rx="3.5" />
   <text class="muted" x="330" y="220">3 commits</text>
   <text class="meta" x="540" y="220" text-anchor="end">2026-07-20</text>
-  <text class="meta" x="20" y="266">Updated 2026-12-14 04:10 UTC</text>
+  <text class="meta" x="20" y="266">Updated 2026-12-14 22:01 UTC</text>
 </svg>
