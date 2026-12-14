@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="270" viewBox="0 0 840 270" role="img" aria-labelledby="title description">
+  <title id="title">技术栈与工作台</title>
+  <desc id="description">日常开发主力工具与近期探索：Kotlin、Jetpack Compose、Android NDK、ncnn / Vulkan、Room、Hilt / Gradle、TypeScript、Vue 3、Node.js、Express、TypeORM、MySQL、Docker、GitHub Actions、Vite、Git、SwiftUI、iOS、KMP</desc>
+  <defs>
+    <linearGradient id="bento-sheen-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2d6bb3" stop-opacity="0" />
+      <stop offset="50%" stop-color="#2d6bb3" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#2d6bb3" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="bento-warm-sheen-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c27b3c" stop-opacity="0" />
+      <stop offset="50%" stop-color="#c27b3c" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#c27b3c" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style>
+    .card { fill: #faf9f5; stroke: #e2dfd6; }
+    .card-warm { fill: #faf9f5; stroke: rgba(194,123,60,0.30); }
+    .card-title { fill: #1f242b; font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .card-tag { fill: #6c737f; font: 500 9.5px ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: 0.7px; }
+    .tile-name { fill: #1f242b; font: 600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .tile-role { fill: #6c737f; font: 400 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .chip-name { fill: #1f242b; font: 500 11px ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace; }
+
+    @keyframes bento-card-in {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bento-tile-in {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes top-sheen-pass {
+      0% { opacity: 0; }
+      40% { opacity: 0.9; }
+      100% { opacity: 0.18; }
+    }
+    @keyframes warm-pulse {
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 1; }
+    }
+
+    .bento-card {
+      animation: bento-card-in 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .bento-tile {
+      animation: bento-tile-in 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .top-sheen {
+      animation: top-sheen-pass 1.3s ease-out both;
+    }
+    .warm-dot {
+      animation: warm-pulse 3.6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bento-card, .bento-tile, .top-sheen, .warm-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <g class="bento-card" style="animation-delay:0.04s">
+    <rect class="card" x="0.5" y="0.5" width="413" height="192" rx="10" />
+    <line class="top-sheen" x1="18.5" y1="1.2" x2="395.5" y2="1.2" stroke="url(#bento-sheen-light)" stroke-width="1.2" style="animation-delay:0.55s" />
+    <circle cx="20.5" cy="24" r="3" fill="#2d6bb3" />
+    <text class="card-title" x="31.5" y="28">移动端与端侧</text>
+    <text class="card-tag" x="397.5" y="27.5" text-anchor="end">ANDROID · NATIVE</text>
+    <g class="bento-tile" style="animation-delay:0.140s">
+      <rect x="16" y="44" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="24" y="51" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(28, 55)">
+        <path d="M2.5,2.5 H13.5 L8,8 L13.5,13.5 H2.5 Z" fill="none" stroke="#7c52f2" stroke-width="1.35" stroke-linejoin="round" />
+      <path d="M2.5,13.5 L8,8" stroke="#7c52f2" stroke-width="1.2" opacity="0.6" />
+      </g>
+      <text class="tile-name" x="56" y="61">Kotlin</text>
+      <text class="tile-role" x="56" y="74">主力语言 · Flow</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.185s">
+      <rect x="212" y="44" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="220" y="51" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(224, 55)">
+        <polygon points="8,1.8 13.4,4.9 13.4,11.1 8,14.2 2.6,11.1 2.6,4.9" fill="none" stroke="#2b73d6" stroke-width="1.3" stroke-linejoin="round" />
+      <rect x="5.6" y="5.6" width="4.8" height="4.8" rx="1" fill="#2b73d6" opacity="0.85" />
+      </g>
+      <text class="tile-name" x="252" y="61">Jetpack Compose</text>
+      <text class="tile-role" x="252" y="74">声明式 UI 架构</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.230s">
+      <rect x="16" y="91" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="24" y="98" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(28, 102)">
+        <rect x="4" y="4" width="8" height="8" rx="1.4" fill="none" stroke="#239b6a" stroke-width="1.3" />
+      <path d="M6.2,1.8 V4 M9.8,1.8 V4 M6.2,12 V14.2 M9.8,12 V14.2 M1.8,6.2 H4 M1.8,9.8 H4 M12,6.2 H14.2 M12,9.8 H14.2" stroke="#239b6a" stroke-width="1.2" stroke-linecap="round" />
+      <circle cx="8" cy="8" r="1.3" fill="#239b6a" />
+      </g>
+      <text class="tile-name" x="56" y="108">Android NDK</text>
+      <text class="tile-role" x="56" y="121">C++ · JNI 桥接</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.275s">
+      <rect x="212" y="91" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="220" y="98" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(224, 102)">
+        <path d="M2.2,3.4 L8,13.2 L13.8,3.4" fill="none" stroke="#c27b3c" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5.2,3.4 L8,8.4 L10.8,3.4" fill="none" stroke="#c27b3c" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+      </g>
+      <text class="tile-name" x="252" y="108">ncnn / Vulkan</text>
+      <text class="tile-role" x="252" y="121">端侧离线推理</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.320s">
+      <rect x="16" y="138" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="24" y="145" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(28, 149)">
+        <ellipse cx="8" cy="4.2" rx="4.8" ry="1.8" fill="none" stroke="#2f78cf" stroke-width="1.25" />
+      <path d="M3.2,4.2 V11.8 C3.2,12.8 5.3,13.6 8,13.6 C10.7,13.6 12.8,12.8 12.8,11.8 V4.2" fill="none" stroke="#2f78cf" stroke-width="1.25" />
+      <path d="M3.2,8 C3.2,9 5.3,9.8 8,9.8 C10.7,9.8 12.8,9 12.8,8" fill="none" stroke="#2f78cf" stroke-width="1.15" opacity="0.65" />
+      </g>
+      <text class="tile-name" x="56" y="155">Room</text>
+      <text class="tile-role" x="56" y="168">本地离线存储</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.365s">
+      <rect x="212" y="138" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="220" y="145" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(224, 149)">
+        <path d="M8,2 L13.2,5 V11 L8,14 L2.8,11 V5 Z" fill="none" stroke="#64748b" stroke-width="1.25" stroke-linejoin="round" />
+      <path d="M2.8,5 L8,8 L13.2,5 M8,8 V14" fill="none" stroke="#64748b" stroke-width="1.15" opacity="0.7" />
+      </g>
+      <text class="tile-name" x="252" y="155">Hilt / Gradle</text>
+      <text class="tile-role" x="252" y="168">依赖注入与构建</text>
+    </g>
+  </g>
+
+  <g class="bento-card" style="animation-delay:0.15s">
+    <rect class="card" x="426.5" y="0.5" width="413" height="192" rx="10" />
+    <line class="top-sheen" x1="444.5" y1="1.2" x2="821.5" y2="1.2" stroke="url(#bento-sheen-light)" stroke-width="1.2" style="animation-delay:0.70s" />
+    <circle cx="446.5" cy="24" r="3" fill="#2d6bb3" />
+    <text class="card-title" x="457.5" y="28">Web 与后端服务</text>
+    <text class="card-tag" x="823.5" y="27.5" text-anchor="end">FULL-STACK</text>
+    <g class="bento-tile" style="animation-delay:0.410s">
+      <rect x="442" y="44" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="450" y="51" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(454, 55)">
+        <rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2" fill="none" stroke="#2b6fc2" stroke-width="1.25" />
+      <path d="M4.6,6.3 H8.6 M6.6,6.3 V11.5 M11.6,7.2 C11.1,6.5 9.8,6.5 9.8,7.6 C9.8,8.6 11.7,8.7 11.7,10.1 C11.7,11.3 10.3,11.6 9.5,10.9" fill="none" stroke="#2b6fc2" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text class="tile-name" x="482" y="61">TypeScript</text>
+      <text class="tile-role" x="482" y="74">前后端类型系统</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.455s">
+      <rect x="638" y="44" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="646" y="51" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(650, 55)">
+        <path d="M2,3 L8,13.2 L14,3" fill="none" stroke="#2f9e6b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M4.8,3 L8,8.5 L11.2,3" fill="none" stroke="#2f9e6b" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.72" />
+      </g>
+      <text class="tile-name" x="678" y="61">Vue 3</text>
+      <text class="tile-role" x="678" y="74">响应式前端组件</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.500s">
+      <rect x="442" y="91" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="450" y="98" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(454, 102)">
+        <polygon points="8,1.8 13.4,4.9 13.4,11.1 8,14.2 2.6,11.1 2.6,4.9" fill="none" stroke="#458f48" stroke-width="1.3" stroke-linejoin="round" />
+      <path d="M6,9.6 V6.4 L10,9.6 V6.4" fill="none" stroke="#458f48" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text class="tile-name" x="482" y="108">Node.js</text>
+      <text class="tile-role" x="482" y="121">运行时与自动化</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.545s">
+      <rect x="638" y="91" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="646" y="98" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(650, 102)">
+        <path d="M2.6,5.5 H13.4 M2.6,10.5 H13.4" stroke="#64748b" stroke-width="1.25" stroke-linecap="round" opacity="0.55" />
+      <path d="M4.2,3.5 L8,8 L4.2,12.5 M11.8,3.5 L8,8 L11.8,12.5" fill="none" stroke="#64748b" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text class="tile-name" x="678" y="108">Express</text>
+      <text class="tile-role" x="678" y="121">轻量接口服务</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.590s">
+      <rect x="442" y="138" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="450" y="145" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(454, 149)">
+        <rect x="2.2" y="2.8" width="4.4" height="4.4" rx="1" fill="none" stroke="#c76448" stroke-width="1.25" />
+      <rect x="9.4" y="8.8" width="4.4" height="4.4" rx="1" fill="none" stroke="#c76448" stroke-width="1.25" />
+      <path d="M6.6,5 H11.6 V8.8" fill="none" stroke="#c76448" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text class="tile-name" x="482" y="155">TypeORM</text>
+      <text class="tile-role" x="482" y="168">实体与数据迁移</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.635s">
+      <rect x="638" y="138" width="185" height="38" rx="7" fill="#f4f2eb" stroke="#e5e0d4" />
+      <rect x="646" y="145" width="24" height="24" rx="5.5" fill="#ffffff" stroke="#e5e0d4" />
+      <g transform="translate(650, 149)">
+        <ellipse cx="8" cy="4.4" rx="4.6" ry="1.7" fill="none" stroke="#3574a6" stroke-width="1.25" />
+      <path d="M3.4,4.4 V11.4 C3.4,12.4 5.5,13.2 8,13.2 C10.5,13.2 12.6,12.4 12.6,11.4 V4.4" fill="none" stroke="#3574a6" stroke-width="1.25" />
+      <path d="M5.6,8.4 L7.2,10 L10.6,7" fill="none" stroke="#3574a6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <text class="tile-name" x="678" y="155">MySQL</text>
+      <text class="tile-role" x="678" y="168">关系型数据持久化</text>
+    </g>
+  </g>
+
+  <g class="bento-card" style="animation-delay:0.26s">
+    <rect class="card" x="0.5" y="204.5" width="510" height="65" rx="10" />
+    <circle cx="20.5" cy="220" r="2.8" fill="#2d6bb3" />
+    <text class="card-title" x="31" y="224">工程与交付</text>
+    <text class="card-tag" x="494" y="223.5" text-anchor="end">TOOLING &amp; CI</text>
+    <g class="bento-tile" style="animation-delay:0.48s">
+      <rect x="16" y="233" width="102" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(23, 237.5) scale(0.95)">
+        <rect x="3" y="6.2" width="2.5" height="2.2" rx="0.4" fill="#2980c4" opacity="0.85" />
+      <rect x="6.2" y="6.2" width="2.5" height="2.2" rx="0.4" fill="#2980c4" opacity="0.85" />
+      <rect x="6.2" y="3.4" width="2.5" height="2.2" rx="0.4" fill="#2980c4" opacity="0.6" />
+      <rect x="9.4" y="6.2" width="2.5" height="2.2" rx="0.4" fill="#2980c4" opacity="0.85" />
+      <path d="M2,9.8 H13.8 C13.2,12.4 10.6,13.6 7.4,13.6 C4.4,13.6 2.4,12.1 2,9.8 Z" fill="none" stroke="#2980c4" stroke-width="1.25" stroke-linejoin="round" />
+      </g>
+      <text class="chip-name" x="44" y="249.5">Docker</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.53s">
+      <rect x="128" y="233" width="152" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(135, 237.5) scale(0.95)">
+        <circle cx="8" cy="8" r="5.6" fill="none" stroke="#2d6bb3" stroke-width="1.25" />
+      <polygon points="6.6,5.4 11,8 6.6,10.6" fill="#2d6bb3" />
+      </g>
+      <text class="chip-name" x="156" y="249.5">GitHub Actions</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.58s">
+      <rect x="290" y="233" width="96" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(297, 237.5) scale(0.95)">
+        <path d="M9.6,1.8 L3.8,8.6 H8 L6.4,14.2 L12.2,7.4 H8 Z" fill="none" stroke="#c48b22" stroke-width="1.3" stroke-linejoin="round" />
+      </g>
+      <text class="chip-name" x="318" y="249.5">Vite</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.63s">
+      <rect x="396" y="233" width="96" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(403, 237.5) scale(0.95)">
+        <circle cx="5" cy="4.2" r="1.5" fill="none" stroke="#c75d42" stroke-width="1.25" />
+      <circle cx="5" cy="11.8" r="1.5" fill="none" stroke="#c75d42" stroke-width="1.25" />
+      <circle cx="11.2" cy="7.2" r="1.5" fill="none" stroke="#c75d42" stroke-width="1.25" />
+      <path d="M5,5.7 V10.3 M5,5.7 C5,7.4 7.5,7.2 9.7,7.2" fill="none" stroke="#c75d42" stroke-width="1.25" stroke-linecap="round" />
+      </g>
+      <text class="chip-name" x="424" y="249.5">Git</text>
+    </g>
+  </g>
+
+  <g class="bento-card" style="animation-delay:0.36s">
+    <rect class="card-warm" x="522.5" y="204.5" width="317" height="65" rx="10" />
+    <line class="top-sheen" x1="540" y1="205.2" x2="822" y2="205.2" stroke="url(#bento-warm-sheen-light)" stroke-width="1.2" style="animation-delay:0.85s" />
+    <circle class="warm-dot" cx="542.5" cy="220" r="3" fill="#c27b3c" />
+    <text class="card-title" x="553" y="224">近期在看</text>
+    <text class="card-tag" x="823" y="223.5" text-anchor="end">EXPLORING</text>
+    <g class="bento-tile" style="animation-delay:0.58s">
+      <rect x="538" y="233" width="102" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(545, 237.5) scale(0.95)">
+        <path d="M3,11.6 C6.2,13.6 10.4,12.6 12.6,9.4 C11.4,9.8 9.8,9.2 8.2,7.8 C10,8.2 11.4,7.4 12.4,5.4 C10.4,6.4 8.2,5.6 5.6,3.2 C6.6,5.4 7.6,7.2 8.6,8.2 C6.6,7.6 4.8,6.2 3.4,4.8 C4.6,7.6 6.8,9.8 8.4,10.6 C6.4,11.2 4.6,11.2 3,11.6 Z" fill="#d96438" opacity="0.9" />
+      </g>
+      <text class="chip-name" x="566" y="249.5">SwiftUI</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.63s">
+      <rect x="650" y="233" width="68" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(657, 237.5) scale(0.95)">
+        <rect x="4.4" y="2" width="7.2" height="12" rx="1.6" fill="none" stroke="#c27b3c" stroke-width="1.25" />
+      <line x1="6.8" y1="11.8" x2="9.2" y2="11.8" stroke="#c27b3c" stroke-width="1.25" stroke-linecap="round" />
+      </g>
+      <text class="chip-name" x="678" y="249.5">iOS</text>
+    </g>
+    <g class="bento-tile" style="animation-delay:0.68s">
+      <rect x="728" y="233" width="92" height="25" rx="6" fill="#f4f2eb" stroke="#e5e0d4" />
+      <g transform="translate(735, 237.5) scale(0.95)">
+        <polygon points="8,2 13.6,8 8,14 2.4,8" fill="none" stroke="#7c52f2" stroke-width="1.25" stroke-linejoin="round" />
+      <polygon points="8,5.2 10.8,8 8,10.8 5.2,8" fill="#7c52f2" opacity="0.82" />
+      </g>
+      <text class="chip-name" x="756" y="249.5">KMP</text>
+    </g>
+  </g>
+</svg>

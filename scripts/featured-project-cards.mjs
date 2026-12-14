@@ -2,211 +2,220 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DESKTOP_SIZE = { width: 415, height: 118 };
-const MOBILE_SIZE = { width: 180, height: 150 };
+import {
+  CARD_RADIUS,
+  FONT_MONO,
+  FONT_SANS,
+  THEME_TOKENS,
+  escapeXml,
+  loadImageDataUri,
+} from "./theme-tokens.mjs";
+
+const CARD_WIDTH = 414;
+const CARD_HEIGHT = 176;
 
 export const FEATURED_PROJECTS = [
   {
     slug: "dawn-course",
-    title: "Dawn Course / 破晓课程表",
-    mobileTitle: "Dawn Course / 破晓",
-    description: [
-      "免费、轻量、开源的 Android 课程表 App",
-      "适配多类高校教务系统与本地课程管理",
-    ],
-    techs: ["Kotlin", "Jetpack Compose", "Room", "QuickJS"],
-    mobileTechs: ["Kotlin", "Compose", "Room", "QuickJS"],
-    mobileDescription: ["免费、轻量的 Android 课程表", "适配多类高校教务系统"],
-    focus: "教务导入 · 提醒组件 · 备份同步",
-    mobileFocus: ["教务导入 · 提醒组件", "备份同步"],
-  },
-  {
-    slug: "y-link",
-    title: "Y-Link",
-    description: [
-      "文创产品出入库与 O2O 预订系统",
-      "覆盖预订、核销、库存、供货与权限安全",
-    ],
-    techs: ["Vue 3", "TypeScript", "Express", "MySQL"],
-    mobileTechs: ["Vue 3", "TS", "Express", "MySQL"],
-    mobileDescription: ["文创产品出入库与 O2O 系统", "覆盖预订、核销与库存流转"],
-    focus: "线上预订 · 权限安全 · Onebox 部署",
-    mobileFocus: ["线上预订 · 权限安全", "Onebox 部署"],
+    repo: "HF-CYGG/Dawn-Course",
+    title: "Dawn Course",
+    subtitle: "开源 Android 课程表",
+    description: ["适配新旧正方、强智与青果教务", "本地优先，支持桌面组件与备份同步"],
+    techs: ["Kotlin", "Compose", "Room"],
+    note: "GPL-3.0 开源，免费无广告",
+    previews: {
+      dark: "dawn-course-dark.jpg",
+      light: "dawn-course-light.jpg",
+    },
   },
   {
     slug: "lumasr",
+    repo: "HF-CYGG/LumaSR",
     title: "LumaSR",
-    description: [
-      "完全离线的 Android AI 图像超分工具",
-      "使用 ncnn 与 Vulkan 完成端侧推理",
-    ],
-    techs: ["Kotlin", "Android NDK", "ncnn", "Vulkan"],
-    mobileTechs: ["Kotlin", "Android NDK", "ncnn", "Vulkan"],
-    mobileDescription: ["完全离线的 Android AI 超分工具", "ncnn + Vulkan 端侧推理"],
-    focus: "分块处理 · 超大图导出 · OOM 保护",
-    mobileFocus: ["分块处理 · 超大图导出", "OOM 保护 · 多模型稳定性"],
+    subtitle: "离线 AI 图像超分",
+    description: ["基于 ncnn 与 Vulkan 在手机本地推理", "支持分块处理、实时预览与大图导出"],
+    techs: ["Kotlin", "NDK", "Vulkan"],
+    note: "内置 Waifu2x / RealCUGAN / ESRGAN",
+    previews: {
+      dark: "lumasr-preview.jpg",
+      light: "lumasr-preview.jpg",
+    },
+  },
+  {
+    slug: "y-link",
+    repo: "HF-CYGG/Y-Link",
+    title: "Y-Link",
+    subtitle: "文创出入库与 O2O 系统",
+    description: ["覆盖线上预订、线下核销与库存流转", "前后端分离，包含供货与权限管理"],
+    techs: ["Vue 3", "TypeScript", "Express"],
+    note: "Vue 3 + Express，支持 Docker 部署",
+    previews: {
+      dark: "y-link-preview.jpg",
+      light: "y-link-preview.jpg",
+    },
   },
   {
     slug: "equiptrack",
+    repo: "HF-CYGG/EquipTrack",
     title: "EquipTrack",
-    description: [
-      "面向高校组织的物资追踪与管理系统",
-      "覆盖登记、借用、审批与归还流程",
-    ],
-    techs: ["Kotlin", "Node.js", "Docker", "MySQL"],
-    mobileTechs: ["Kotlin", "Node.js", "Docker", "MySQL"],
-    mobileDescription: ["高校组织物资追踪系统", "覆盖借用、审批与归还"],
-    focus: "物资追踪 · 权限流转 · 独立服务端",
-    mobileFocus: ["物资追踪 · 权限流转", "独立服务端"],
+    subtitle: "高校组织物资追踪",
+    description: ["面向社团与实验室的器材管理", "覆盖登记、借用、审批与归还"],
+    techs: ["Kotlin", "Node.js", "MySQL"],
+    note: "Android 客户端 + Node.js 服务端",
+    previews: null,
   },
 ];
 
-function escapeXml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
+function estimatePillWidth(label) {
+  return Math.max(40, Math.round(Array.from(label).length * 6.0 + 16));
 }
 
-function cardStyle({ mobile }) {
-  const typography = mobile
-    ? `.title { font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .body { font: 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .muted { font: 9px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .pill-text { font: 600 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .link { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }`
-    : `.title { font: 600 16px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .body { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .muted { font: 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .pill-text { font: 600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .link { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }`;
-
-  return `<style>
-    .card { fill: #f6f8fa; stroke: #d0d7de; }
-    .accent-line { fill: #6e7781; }
-    .title, .link { fill: #0969da; }
-    .body, .pill-text { fill: #24292f; }
-    .muted { fill: #57606a; }
-    .pill { fill: #eaeef2; }
-    ${typography}
-    @media (prefers-color-scheme: dark) {
-      .card { fill: #161b22; stroke: #30363d; }
-      .accent-line { fill: #8c959f; }
-      .title, .link { fill: #58a6ff; }
-      .body, .pill-text { fill: #f0f6fc; }
-      .muted { fill: #8b949e; }
-      .pill { fill: #21262d; }
-    }
-    #gh-dark-mode-only:target .card { fill: #161b22; stroke: #30363d; }
-    #gh-dark-mode-only:target .accent-line { fill: #8c959f; }
-    #gh-dark-mode-only:target .title,
-    #gh-dark-mode-only:target .link { fill: #58a6ff; }
-    #gh-dark-mode-only:target .body,
-    #gh-dark-mode-only:target .pill-text { fill: #f0f6fc; }
-    #gh-dark-mode-only:target .muted { fill: #8b949e; }
-    #gh-dark-mode-only:target .pill { fill: #21262d; }
-  </style>`;
-}
-
-function estimatePillWidth(label, { mobile }) {
-  const characterWidth = mobile ? 5.2 : 6.2;
-  const padding = mobile ? 14 : 16;
-  return Math.max(mobile ? 34 : 42, Math.round(Array.from(label).length * characterWidth + padding));
-}
-
-function renderPills(techs, { mobile }) {
-  const maxX = mobile ? 168 : 399;
-  const startX = mobile ? 12 : 16;
-  const startY = mobile ? 65 : 68;
-  const rowHeight = mobile ? 21 : 22;
-  const pillHeight = mobile ? 17 : 18;
-  const textInset = mobile ? 7 : 8;
-  const textBaseline = mobile ? 12 : 13;
-  const gap = mobile ? 5 : 6;
-  let x = startX;
-  let y = startY;
+function renderPills(techs) {
+  let x = 20;
+  const y = 114;
+  const gap = 6;
 
   return techs
+    .slice(0, 3)
     .map((tech) => {
-      const width = estimatePillWidth(tech, { mobile });
-      if (x + width > maxX) {
-        x = startX;
-        y += rowHeight;
-      }
-
-      const markup = `<rect class="pill" x="${x}" y="${y}" width="${width}" height="${pillHeight}" rx="4" />
-  <text class="pill-text" x="${x + textInset}" y="${y + textBaseline}">${escapeXml(tech)}</text>`;
+      const width = estimatePillWidth(tech);
+      const markup = `<rect class="pill" x="${x}" y="${y}" width="${width}" height="20" rx="5" />
+  <text class="pill-text" x="${x + width / 2}" y="${y + 13.5}" text-anchor="middle">${escapeXml(tech)}</text>`;
       x += width + gap;
       return markup;
     })
     .join("\n  ");
 }
 
-export function renderFeaturedProjectCard(project, { mobile = false } = {}) {
-  const { width, height } = mobile ? MOBILE_SIZE : DESKTOP_SIZE;
-  const description = project.description ?? [];
-  const visibleDescription = mobile ? project.mobileDescription ?? description : description;
-  const focusLines = mobile ? project.mobileFocus ?? [project.focus] : [project.focus];
-  const descriptionY = mobile ? [40, 54] : [43, 58];
-  const focusY = mobile ? [119, 134] : [106];
-  const textX = mobile ? 12 : 16;
+/**
+ * EquipTrack 无现成 UI 截图，右侧渲染杂志编辑风（无阴影）业务流转微图。
+ */
+function renderEquipTrackFlowDiagram(palette) {
+  return `<g transform="translate(248, 14)" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="151" height="147" rx="8" fill="${palette.cardSubtleBg}" stroke="${palette.border}" />
+    <text x="14" y="24" fill="${palette.muted}" font-family='${FONT_MONO}' font-size="9.5">workflow / state</text>
+    <line x1="14" y1="32" x2="138" y2="32" stroke="${palette.divider}" stroke-width="1" />
 
-  const descriptionMarkup = visibleDescription
-    .slice(0, 2)
-    .map(
-      (line, index) =>
-        `<text class="body" x="${textX}" y="${descriptionY[index]}">${escapeXml(line)}</text>`
-    )
-    .join("\n  ");
-  const focusMarkup = focusLines
-    .slice(0, 2)
-    .map(
-      (line, index) =>
-        `<text class="muted" x="${textX}" y="${focusY[index]}">${escapeXml(line)}</text>`
-    )
-    .join("\n  ");
-  const linkX = mobile ? 168 : 399;
-  const linkY = mobile ? 21 : 22;
-  const titleText = mobile ? project.mobileTitle ?? project.title : project.title;
-  const techs = mobile ? project.mobileTechs ?? project.techs ?? [] : project.techs ?? [];
-  const linkText = mobile ? "↗" : "打开仓库 ↗";
+    <rect x="14" y="42" width="54" height="24" rx="5" fill="${palette.pillBg}" stroke="${palette.border}" />
+    <text x="41" y="57.5" text-anchor="middle" fill="${palette.body}" font-family='${FONT_SANS}' font-size="10.5" font-weight="500">登记入库</text>
 
-  return `<svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
+    <line x1="68" y1="54" x2="84" y2="54" stroke="${palette.accent}" stroke-width="1.2" />
+    <polygon points="84,54 79,51 79,57" fill="${palette.accent}" />
+
+    <rect x="84" y="42" width="54" height="24" rx="5" fill="${palette.accentSoft}" stroke="${palette.accent}" />
+    <text x="111" y="57.5" text-anchor="middle" fill="${palette.accent}" font-family='${FONT_SANS}' font-size="10.5" font-weight="600">借用申请</text>
+
+    <line x1="111" y1="66" x2="111" y2="84" stroke="${palette.warm}" stroke-width="1.2" />
+    <polygon points="111,84 108,79 114,79" fill="${palette.warm}" />
+
+    <rect x="84" y="84" width="54" height="24" rx="5" fill="${palette.warmSoft}" stroke="${palette.warm}" />
+    <text x="111" y="99.5" text-anchor="middle" fill="${palette.warm}" font-family='${FONT_SANS}' font-size="10.5" font-weight="600">权限审批</text>
+
+    <line x1="84" y1="96" x2="68" y2="96" stroke="${palette.muted}" stroke-width="1.2" />
+    <polygon points="68,96 73,93 73,99" fill="${palette.muted}" />
+
+    <rect x="14" y="84" width="54" height="24" rx="5" fill="${palette.pillBg}" stroke="${palette.border}" />
+    <text x="41" y="99.5" text-anchor="middle" fill="${palette.body}" font-family='${FONT_SANS}' font-size="10.5" font-weight="500">归还核验</text>
+
+    <line x1="14" y1="122" x2="138" y2="122" stroke="${palette.divider}" stroke-width="1" />
+    <text x="14" y="137" fill="${palette.muted}" font-family='${FONT_MONO}' font-size="9">Android + Docker API</text>
+  </g>`;
+}
+
+/**
+ * 渲染杂志风精选项目卡片（明暗独立双版，右侧嵌入真实 App/Web 截图）。
+ */
+export function renderFeaturedProjectCard(
+  project,
+  { theme = "dark", previewDataUri = null, releaseTag = null } = {}
+) {
+  const isDark = theme !== "light";
+  const palette = isDark ? THEME_TOKENS.dark : THEME_TOKENS.light;
+  const clipId = `preview-clip-${project.slug}-${theme}`;
+
+  const cleanTag = String(releaseTag ?? "").trim().slice(0, 14);
+  const tagWidth = cleanTag ? Math.max(40, Math.round(cleanTag.length * 6.0 + 12)) : 0;
+  const releaseMarkup = cleanTag
+    ? `<rect class="release-bg" x="${236 - tagWidth}" y="20" width="${tagWidth}" height="17" rx="4" />
+  <text class="release-text" x="${236 - tagWidth / 2}" y="31.5" text-anchor="middle">${escapeXml(cleanTag)}</text>`
+    : "";
+
+  const rightVisual = previewDataUri
+    ? `<g>
+    <rect x="248" y="14" width="152" height="148" rx="8" fill="${palette.frameBg}" />
+    <g clip-path="url(#${clipId})">
+      <image x="248" y="14" width="152" height="148" preserveAspectRatio="xMidYMin slice" href="${escapeXml(previewDataUri)}" />
+    </g>
+    <rect x="248.5" y="14.5" width="151" height="147" rx="8" fill="none" stroke="${palette.border}" />
+  </g>`
+    : renderEquipTrackFlowDiagram(palette);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-labelledby="title description">
   <title id="title">${escapeXml(project.title)}</title>
-  <desc id="description">${escapeXml([...description, ...(project.techs ?? []), ...focusLines].join("。"))}</desc>
-  ${cardStyle({ mobile })}
-  <rect class="card" x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="10" />
-  <rect class="accent-line" x="0" y="${mobile ? 12 : 14}" width="3" height="${mobile ? 126 : 90}" rx="1.5" />
-  <text class="title" x="${textX}" y="${mobile ? 21 : 22}">${escapeXml(titleText)}</text>
-  ${descriptionMarkup}
-  ${renderPills(techs, { mobile })}
-  ${focusMarkup}
-  <text class="link" x="${linkX}" y="${linkY}" text-anchor="end">${linkText}</text>
+  <desc id="description">${escapeXml([project.subtitle, ...(project.description ?? []), ...(project.techs ?? []), project.note].join("。"))}</desc>
+  <defs>
+    <clipPath id="${clipId}">
+      <rect x="248.5" y="14.5" width="151" height="147" rx="8" />
+    </clipPath>
+  </defs>
+  <style>
+    .card { fill: ${palette.cardBg}; stroke: ${palette.border}; }
+    .title { fill: ${palette.title}; font: 600 16.5px ${FONT_SANS}; letter-spacing: -0.2px; }
+    .subtitle { fill: ${palette.accent}; font: 500 11px ${FONT_SANS}; }
+    .body { fill: ${palette.body}; font: 400 11.5px ${FONT_SANS}; }
+    .pill { fill: ${palette.pillBg}; }
+    .pill-text { fill: ${palette.pillText}; font: 500 10px ${FONT_MONO}; }
+    .release-bg { fill: ${palette.warmSoft}; }
+    .release-text { fill: ${palette.warm}; font: 600 9.5px ${FONT_MONO}; }
+    .note { fill: ${palette.muted}; font: 400 10.5px ${FONT_SANS}; }
+  </style>
+
+  <rect class="card" x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="${CARD_RADIUS}" />
+  <text class="title" x="20" y="34">${escapeXml(project.title)}</text>
+  ${releaseMarkup}
+  <text class="subtitle" x="20" y="53">${escapeXml(project.subtitle)}</text>
+  <text class="body" x="20" y="79">${escapeXml(project.description[0])}</text>
+  <text class="body" x="20" y="96">${escapeXml(project.description[1])}</text>
+  ${renderPills(project.techs ?? [])}
+  <text class="note" x="20" y="156">${escapeXml(project.note)}</text>
+  ${rightVisual}
 </svg>
 `;
 }
 
-export async function writeFeaturedProjectCards(outputDirectory) {
-  const defaultOutput = path.resolve(
-    path.dirname(fileURLToPath(import.meta.url)),
-    "../assets/generated"
-  );
-  const output = outputDirectory ? path.resolve(outputDirectory) : defaultOutput;
+/**
+ * 为每个精选项目生成明暗两套 SVG（Dawn Course 自动匹配深/浅真机课表截图）。
+ */
+export async function writeFeaturedProjectCards({
+  outputDirectory,
+  previewsDirectory,
+  releases = {},
+} = {}) {
+  const scriptDir = path.dirname(fileURLToPath(import.meta.url));
+  const output = outputDirectory
+    ? path.resolve(outputDirectory)
+    : path.resolve(scriptDir, "../assets/generated");
+  const previewsDir = previewsDirectory
+    ? path.resolve(previewsDirectory)
+    : path.resolve(scriptDir, "../assets/previews");
   await fs.mkdir(output, { recursive: true });
 
   const writtenFiles = [];
   for (const project of FEATURED_PROJECTS) {
-    const desktopPath = path.join(output, `featured-${project.slug}.svg`);
-    const mobilePath = path.join(output, `featured-${project.slug}-mobile.svg`);
-    await fs.writeFile(desktopPath, renderFeaturedProjectCard(project), "utf8");
-    await fs.writeFile(
-      mobilePath,
-      renderFeaturedProjectCard(project, { mobile: true }),
-      "utf8"
-    );
-    writtenFiles.push(desktopPath, mobilePath);
+    const releaseTag = releases[project.slug] ?? releases[project.repo] ?? null;
+    for (const theme of ["dark", "light"]) {
+      const previewName = project.previews?.[theme];
+      const previewDataUri = previewName
+        ? await loadImageDataUri(path.join(previewsDir, previewName)).catch(() => null)
+        : null;
+      const targetPath = path.join(output, `featured-${project.slug}-${theme}.svg`);
+      await fs.writeFile(
+        targetPath,
+        renderFeaturedProjectCard(project, { theme, previewDataUri, releaseTag }),
+        "utf8"
+      );
+      writtenFiles.push(targetPath);
+    }
   }
 
   return writtenFiles;

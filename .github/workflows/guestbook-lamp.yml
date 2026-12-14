@@ -1,0 +1,62 @@
+name: Guestbook lamp & notes
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  handle-guestbook:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Update guestbook state and footer banners
+        id: guestbook
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          OUTPUT=$(node scripts/guestbook.mjs)
+          echo "$OUTPUT"
+          if echo "$OUTPUT" | grep -q "^Updated guestbook:"; then
+            echo "handled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "handled=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated lamp count and footer SVG
+        if: steps.guestbook.outputs.handled == 'true'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "docs: update guestbook lamp"
+          file_pattern: assets/guestbook.json assets/generated/footer-banner-*.svg
+
+      - name: Reply and close guestbook issue
+        if: steps.guestbook.outputs.handled == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            await github.rest.issues.createComment({
+              owner,
+              repo,
+              issue_number,
+              body: "已收到，书桌上的灯和主页尾封已经更新。谢谢你深夜路过这里。"
+            });
+            await github.rest.issues.update({
+              owner,
+              repo,
+              issue_number,
+              state: "closed"
+            });

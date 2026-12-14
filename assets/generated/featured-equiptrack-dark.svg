@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="176" viewBox="0 0 414 176" role="img" aria-labelledby="title description">
+  <title id="title">EquipTrack</title>
+  <desc id="description">高校组织物资追踪。面向社团与实验室的器材管理。覆盖登记、借用、审批与归还。Kotlin。Node.js。MySQL。Android 客户端 + Node.js 服务端</desc>
+  <defs>
+    <clipPath id="preview-clip-equiptrack-dark">
+      <rect x="248.5" y="14.5" width="151" height="147" rx="8" />
+    </clipPath>
+  </defs>
+  <style>
+    .card { fill: #0d1117; stroke: #26303d; }
+    .title { fill: #eef2f7; font: 600 16.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; letter-spacing: -0.2px; }
+    .subtitle { fill: #74b3ff; font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .body { fill: #d2dbe6; font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+    .pill { fill: #19212d; }
+    .pill-text { fill: #c9d4e2; font: 500 10px ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace; }
+    .release-bg { fill: #281f17; }
+    .release-text { fill: #e6a96b; font: 600 9.5px ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace; }
+    .note { fill: #8896a8; font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  <rect class="card" x="0.5" y="0.5" width="413" height="175" rx="10" />
+  <text class="title" x="20" y="34">EquipTrack</text>
+  <rect class="release-bg" x="188" y="20" width="48" height="17" rx="4" />
+  <text class="release-text" x="212" y="31.5" text-anchor="middle">v0.6.0</text>
+  <text class="subtitle" x="20" y="53">高校组织物资追踪</text>
+  <text class="body" x="20" y="79">面向社团与实验室的器材管理</text>
+  <text class="body" x="20" y="96">覆盖登记、借用、审批与归还</text>
+  <rect class="pill" x="20" y="114" width="52" height="20" rx="5" />
+  <text class="pill-text" x="46" y="127.5" text-anchor="middle">Kotlin</text>
+  <rect class="pill" x="78" y="114" width="58" height="20" rx="5" />
+  <text class="pill-text" x="107" y="127.5" text-anchor="middle">Node.js</text>
+  <rect class="pill" x="142" y="114" width="46" height="20" rx="5" />
+  <text class="pill-text" x="165" y="127.5" text-anchor="middle">MySQL</text>
+  <text class="note" x="20" y="156">Android 客户端 + Node.js 服务端</text>
+  <g transform="translate(248, 14)" aria-hidden="true">
+    <rect x="0.5" y="0.5" width="151" height="147" rx="8" fill="#131922" stroke="#26303d" />
+    <text x="14" y="24" fill="#8896a8" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace' font-size="9.5">workflow / state</text>
+    <line x1="14" y1="32" x2="138" y2="32" stroke="#1e2733" stroke-width="1" />
+
+    <rect x="14" y="42" width="54" height="24" rx="5" fill="#19212d" stroke="#26303d" />
+    <text x="41" y="57.5" text-anchor="middle" fill="#d2dbe6" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="500">登记入库</text>
+
+    <line x1="68" y1="54" x2="84" y2="54" stroke="#74b3ff" stroke-width="1.2" />
+    <polygon points="84,54 79,51 79,57" fill="#74b3ff" />
+
+    <rect x="84" y="42" width="54" height="24" rx="5" fill="#162436" stroke="#74b3ff" />
+    <text x="111" y="57.5" text-anchor="middle" fill="#74b3ff" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="600">借用申请</text>
+
+    <line x1="111" y1="66" x2="111" y2="84" stroke="#e6a96b" stroke-width="1.2" />
+    <polygon points="111,84 108,79 114,79" fill="#e6a96b" />
+
+    <rect x="84" y="84" width="54" height="24" rx="5" fill="#281f17" stroke="#e6a96b" />
+    <text x="111" y="99.5" text-anchor="middle" fill="#e6a96b" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="600">权限审批</text>
+
+    <line x1="84" y1="96" x2="68" y2="96" stroke="#8896a8" stroke-width="1.2" />
+    <polygon points="68,96 73,93 73,99" fill="#8896a8" />
+
+    <rect x="14" y="84" width="54" height="24" rx="5" fill="#19212d" stroke="#26303d" />
+    <text x="41" y="99.5" text-anchor="middle" fill="#d2dbe6" font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif' font-size="10.5" font-weight="500">归还核验</text>
+
+    <line x1="14" y1="122" x2="138" y2="122" stroke="#1e2733" stroke-width="1" />
+    <text x="14" y="137" fill="#8896a8" font-family='ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace' font-size="9">Android + Docker API</text>
+  </g>
+</svg>

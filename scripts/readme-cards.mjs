@@ -1,24 +1,47 @@
+import {
+  CARD_RADIUS,
+  FONT_MONO,
+  FONT_SANS,
+  THEME_TOKENS,
+  escapeXml,
+} from "./theme-tokens.mjs";
+
 const CARD_WIDTH = 560;
-const CARD_HEIGHT = 282;
+const CARD_HEIGHT = 248;
 const ROW_LIMIT = 6;
-const BAR_WIDTH = 168;
+const BAR_WIDTH = 152;
 
-function escapeXml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
+const LANGUAGE_COLORS = {
+  Kotlin: "#A97BFF",
+  TypeScript: "#3178C6",
+  JavaScript: "#F1E05A",
+  Vue: "#41B883",
+  Python: "#3572A5",
+  Swift: "#F05138",
+};
 
-function truncate(value, limit) {
-  const characters = Array.from(String(value ?? ""));
-  if (characters.length <= limit) {
-    return characters.join("");
+const NOISE_COMMIT_PATTERN =
+  /^(?:merge\s+(?:pull request|branch|remote-tracking branch)|add files via upload|update readme(?:\.md)?|initial commit\b)/i;
+
+/**
+ * 按显示宽度（中文/全角记 2，ASCII 记 1）截断，避免中英文混排时右侧出现大块空白或溢出。
+ */
+function truncateByWidth(value, maxUnits) {
+  let width = 0;
+  let result = "";
+  const chars = Array.from(String(value ?? ""));
+
+  for (let i = 0; i < chars.length; i += 1) {
+    const ch = chars[i];
+    const unit = /[^\u0000-\u00ff]/.test(ch) ? 2 : 1;
+    if (width + unit > maxUnits) {
+      return `${result.trimEnd()}…`;
+    }
+    result += ch;
+    width += unit;
   }
 
-  return `${characters.slice(0, Math.max(0, limit - 1)).join("")}…`;
+  return result;
 }
 
 function formatDate(dateString) {
@@ -26,41 +49,147 @@ function formatDate(dateString) {
   return Number.isNaN(date.getTime()) ? "-" : date.toISOString().slice(0, 10);
 }
 
+function formatCompactDate(dateString) {
+  const full = formatDate(dateString);
+  return full === "-" ? "-" : full.slice(2);
+}
+
 function repoShortName(fullName) {
   return String(fullName ?? "").replace(/^HF-CYGG\//, "");
 }
 
-function cardStyle() {
-  return `<style>
-    .card { fill: #ffffff; stroke: #d0d7de; }
-    .divider { fill: #d8dee4; }
-    .title, .project { fill: #1f2328; }
-    .muted, .meta { fill: #57606a; }
-    .accent { fill: #0969da; }
-    .track { fill: #eaeef2; }
-    .bar { fill: #6e7781; }
-    .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .project { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .muted, .accent { font: 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .meta { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    @media (prefers-color-scheme: dark) {
-      .card { fill: #0d1117; stroke: #30363d; }
-      .divider { fill: #21262d; }
-      .title, .project { fill: #f0f6fc; }
-      .muted, .meta { fill: #8b949e; }
-      .accent { fill: #58a6ff; }
-      .track { fill: #21262d; }
-      .bar { fill: #8c959f; }
+/**
+ * 过滤无信息量的 Merge/直接上传提交，并采用跨仓库轮询策略防止单一项目刷屏。
+ */
+export function selectDiverseCommits(
+  commits = [],
+  { limit = ROW_LIMIT, maxPerRepo = 2 } = {}
+) {
+  if (!Array.isArray(commits) || commits.length === 0) {
+    return [];
+  }
+
+  const sorted = [...commits].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
+  // 先优先剔除 Merge 等噪音提交，若剔除后为空则回退保留
+  const meaningful = sorted.filter(
+    (item) => !NOISE_COMMIT_PATTERN.test(String(item.message ?? "").trim())
+  );
+  const pool = meaningful.length > 0 ? meaningful : sorted;
+
+  // 按仓库分组（每组内部保持最新在前）
+  const byRepo = new Map();
+  for (const commit of pool) {
+    const key = commit.repo ?? "unknown";
+    if (!byRepo.has(key)) {
+      byRepo.set(key, []);
     }
-    #gh-dark-mode-only:target .card { fill: #0d1117; stroke: #30363d; }
-    #gh-dark-mode-only:target .divider { fill: #21262d; }
+    byRepo.get(key).push(commit);
+  }
+
+  // 第一轮：按最近活跃顺序每个仓库先取 1 条，保证多项目多样性
+  const picked = [];
+  const counts = new Map();
+  for (const [repo, list] of byRepo.entries()) {
+    if (picked.length >= limit) break;
+    picked.push(list[0]);
+    counts.set(repo, 1);
+  }
+
+  // 第二轮：若未满 limit，再按时间顺序补足（单仓库不超过 maxPerRepo）
+  if (picked.length < limit) {
+    const pickedSet = new Set(picked);
+    for (const commit of pool) {
+      if (picked.length >= limit) break;
+      if (pickedSet.has(commit)) continue;
+      const repo = commit.repo ?? "unknown";
+      const used = counts.get(repo) ?? 0;
+      if (used >= maxPerRepo) continue;
+      picked.push(commit);
+      pickedSet.add(commit);
+      counts.set(repo, used + 1);
+    }
+  }
+
+  // 兜底：若仓库数极少仍未填满，放开单仓库限制补齐
+  if (picked.length < limit) {
+    const pickedSet = new Set(picked);
+    for (const commit of pool) {
+      if (picked.length >= limit) break;
+      if (pickedSet.has(commit)) continue;
+      picked.push(commit);
+      pickedSet.add(commit);
+    }
+  }
+
+  return picked.sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+}
+
+/**
+ * 复用统一 Editorial Night Studio 色板，双主题自适应。
+ */
+function cardStyle() {
+  const light = THEME_TOKENS.light;
+  const dark = THEME_TOKENS.dark;
+
+  return `<style>
+    .card { fill: ${light.cardBg}; stroke: ${light.border}; }
+    .divider { fill: ${light.divider}; }
+    .title, .project { fill: ${light.title}; }
+    .body { fill: ${light.body}; }
+    .muted, .meta { fill: ${light.muted}; }
+    .accent { fill: ${light.accent}; }
+    .warm { fill: ${light.warm}; }
+    .badge { fill: ${light.pillBg}; }
+    .badge-text { fill: ${light.accent}; }
+    .badge-warm { fill: ${light.warmSoft}; }
+    .badge-warm-text { fill: ${light.warm}; }
+    .track { fill: ${light.track}; }
+    .bar { fill: ${light.bar}; }
+    .bar-warm { fill: ${light.barWarm}; }
+    .title { font: 600 14.5px ${FONT_SANS}; }
+    .project { font: 600 12px ${FONT_SANS}; }
+    .body { font: 400 12px ${FONT_SANS}; }
+    .muted { font: 400 11px ${FONT_SANS}; }
+    .badge-text, .badge-warm-text { font: 600 10.5px ${FONT_MONO}; }
+    .meta { font: 400 10.5px ${FONT_MONO}; }
+    .stars { font: 600 10.5px ${FONT_MONO}; }
+    @media (prefers-color-scheme: dark) {
+      .card { fill: ${dark.cardBg}; stroke: ${dark.border}; }
+      .divider { fill: ${dark.divider}; }
+      .title, .project { fill: ${dark.title}; }
+      .body { fill: ${dark.body}; }
+      .muted, .meta { fill: ${dark.muted}; }
+      .accent { fill: ${dark.accent}; }
+      .warm { fill: ${dark.warm}; }
+      .badge { fill: ${dark.pillBg}; }
+      .badge-text { fill: ${dark.accent}; }
+      .badge-warm { fill: ${dark.warmSoft}; }
+      .badge-warm-text { fill: ${dark.warm}; }
+      .track { fill: ${dark.track}; }
+      .bar { fill: ${dark.bar}; }
+      .bar-warm { fill: ${dark.barWarm}; }
+    }
+    #gh-dark-mode-only:target .card { fill: ${dark.cardBg}; stroke: ${dark.border}; }
+    #gh-dark-mode-only:target .divider { fill: ${dark.divider}; }
     #gh-dark-mode-only:target .title,
-    #gh-dark-mode-only:target .project { fill: #f0f6fc; }
+    #gh-dark-mode-only:target .project { fill: ${dark.title}; }
+    #gh-dark-mode-only:target .body { fill: ${dark.body}; }
     #gh-dark-mode-only:target .muted,
-    #gh-dark-mode-only:target .meta { fill: #8b949e; }
-    #gh-dark-mode-only:target .accent { fill: #58a6ff; }
-    #gh-dark-mode-only:target .track { fill: #21262d; }
-    #gh-dark-mode-only:target .bar { fill: #8c959f; }
+    #gh-dark-mode-only:target .meta { fill: ${dark.muted}; }
+    #gh-dark-mode-only:target .accent { fill: ${dark.accent}; }
+    #gh-dark-mode-only:target .warm { fill: ${dark.warm}; }
+    #gh-dark-mode-only:target .badge { fill: ${dark.pillBg}; }
+    #gh-dark-mode-only:target .badge-text { fill: ${dark.accent}; }
+    #gh-dark-mode-only:target .badge-warm { fill: ${dark.warmSoft}; }
+    #gh-dark-mode-only:target .badge-warm-text { fill: ${dark.warm}; }
+    #gh-dark-mode-only:target .track { fill: ${dark.track}; }
+    #gh-dark-mode-only:target .bar { fill: ${dark.bar}; }
+    #gh-dark-mode-only:target .bar-warm { fill: ${dark.barWarm}; }
   </style>`;
 }
 
@@ -69,100 +198,165 @@ function renderCard({ title, description, headerMeta, rows, footer }) {
   <title id="title">${escapeXml(title)}</title>
   <desc id="description">${escapeXml(description)}</desc>
   ${cardStyle()}
-  <rect class="card" x="0.5" y="0.5" width="559" height="281" rx="10" />
-  <text class="title" x="20" y="30">${escapeXml(title)}</text>
-  <text class="meta" x="540" y="30" text-anchor="end">${escapeXml(headerMeta)}</text>
-  <rect class="divider" x="20" y="44" width="520" height="1" />
+  <rect class="card" x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="${CARD_RADIUS}" />
+  <text class="title" x="20" y="29">${escapeXml(title)}</text>
+  <text class="meta" x="540" y="29" text-anchor="end">${escapeXml(headerMeta)}</text>
+  <rect class="divider" x="20" y="42" width="520" height="1" />
   ${rows.join("\n  ")}
-  <text class="meta" x="20" y="266">${escapeXml(footer)}</text>
+  <text class="meta" x="20" y="233">${escapeXml(footer)}</text>
 </svg>
 `;
 }
 
+/**
+ * 渲染多项目均衡的近期提交卡片：左侧等宽仓库胶囊，中段宽幅中文提交描述，右侧紧凑日期。
+ */
 export function renderRecentCommitsCard(commits, { updatedAt }) {
-  const visibleCommits = commits.slice(0, ROW_LIMIT);
+  const visibleCommits = selectDiverseCommits(commits, { limit: ROW_LIMIT });
   const rows = visibleCommits.map((commit, index) => {
-    const y = 70 + index * 30;
-    const repo = escapeXml(truncate(repoShortName(commit.repo), 16));
-    const sha = escapeXml(String(commit.sha ?? "").slice(0, 7));
-    const message = escapeXml(truncate(commit.message, 30));
-    const date = escapeXml(formatDate(commit.date));
+    const y = 66 + index * 27;
+    const repo = escapeXml(truncateByWidth(repoShortName(commit.repo), 13));
+    const message = escapeXml(truncateByWidth(commit.message, 46));
+    const date = escapeXml(formatCompactDate(commit.date));
+    const isLatest = index === 0;
+    const badgeClass = isLatest ? "badge-warm" : "badge";
+    const textClass = isLatest ? "badge-warm-text" : "badge-text";
 
-    return `<circle class="accent" cx="23" cy="${y - 4}" r="3" />
-  <text class="project" x="34" y="${y}">${repo}</text>
-  <text class="accent" x="150" y="${y}">${sha}</text>
-  <text class="muted" x="211" y="${y}">${message}</text>
+    return `<rect class="${badgeClass}" x="20" y="${y - 13.5}" width="102" height="19" rx="5" />
+  <text class="${textClass}" x="71" y="${y - 0.5}" text-anchor="middle">${repo}</text>
+  <text class="body" x="134" y="${y}">${message}</text>
   <text class="meta" x="540" y="${y}" text-anchor="end">${date}</text>`;
   });
 
   if (rows.length === 0) {
     rows.push(
-      `<text class="muted" x="20" y="78">No recent project commits found.</text>`
+      `<text class="muted" x="20" y="74">No recent project commits found.</text>`
     );
   }
 
   return renderCard({
-    title: "Recent project commits",
-    description: "The latest commits authored by HF-CYGG in tracked public project repositories.",
-    headerMeta: `latest ${visibleCommits.length}`,
+    title: "近期提交",
+    description: "Across tracked public repositories, filtered for meaningful commits.",
+    headerMeta: `跨项目精选 · ${visibleCommits.length} 条`,
     rows,
-    footer: `Updated ${updatedAt}`,
+    footer: `Synced ${updatedAt}`,
   });
 }
 
+/**
+ * 渲染带语言色点、真实累计提交比例条与 Star 数的项目脉搏卡片。
+ */
 export function renderProjectPulseCard(repos, { updatedAt }) {
   const visibleRepos = repos.slice(0, ROW_LIMIT);
-  const maxCount = Math.max(...visibleRepos.map((repo) => repo.count), 1);
-  const rows = visibleRepos.map((repo, index) => {
-    const y = 70 + index * 30;
-    const name = escapeXml(truncate(repoShortName(repo.name), 17));
-    const count = Math.max(0, Number(repo.count) || 0);
-    const activityWidth = Math.round((count / maxCount) * BAR_WIDTH);
-    const date = escapeXml(formatDate(repo.pushedAt));
+  const maxCount = Math.max(...visibleRepos.map((repo) => Number(repo.count) || 0), 1);
+  // 使用平方根平滑大跨度提交量差异，让中小项目进度条也清晰可见且保有真实梯度
+  const maxScale = Math.sqrt(maxCount);
 
-    return `<text class="project" x="20" y="${y}">${name}</text>
-  <rect class="track" x="150" y="${y - 9}" width="${BAR_WIDTH}" height="7" rx="3.5" />
-  <rect class="bar" x="150" y="${y - 9}" width="${activityWidth}" height="7" rx="3.5" />
-  <text class="muted" x="330" y="${y}">${count} commits</text>
+  const rows = visibleRepos.map((repo, index) => {
+    const y = 66 + index * 27;
+    const name = escapeXml(truncateByWidth(repoShortName(repo.name), 15));
+    const count = Math.max(0, Number(repo.count) || 0);
+    const stars = Math.max(0, Number(repo.stars) || 0);
+    const barWidth =
+      count === 0
+        ? 0
+        : Math.max(10, Math.round((Math.sqrt(count) / maxScale) * BAR_WIDTH));
+    const date = escapeXml(formatCompactDate(repo.pushedAt));
+    const barClass = index === 0 ? "bar-warm" : "bar";
+    const langColor = LANGUAGE_COLORS[repo.language] ?? null;
+    const dotMarkup = langColor
+      ? `<circle cx="24" cy="${y - 4}" r="3.2" fill="${langColor}" />`
+      : `<circle class="accent" cx="24" cy="${y - 4}" r="3.2" />`;
+    const starText = stars > 0 ? `★ ${stars}` : "";
+
+    return `${dotMarkup}
+  <text class="project" x="35" y="${y}">${name}</text>
+  <rect class="track" x="154" y="${y - 7}" width="${BAR_WIDTH}" height="4.5" rx="2.25" />
+  <rect class="${barClass}" x="154" y="${y - 7}" width="${barWidth}" height="4.5" rx="2.25" />
+  <text class="meta" x="390" y="${y}" text-anchor="end">${count} commits</text>
+  <text class="stars warm" x="456" y="${y}" text-anchor="end">${starText}</text>
   <text class="meta" x="540" y="${y}" text-anchor="end">${date}</text>`;
   });
 
   if (rows.length === 0) {
     rows.push(
-      `<text class="muted" x="20" y="78">No tracked project activity yet.</text>`
+      `<text class="muted" x="20" y="74">No tracked project activity yet.</text>`
     );
   }
 
   return renderCard({
-    title: "Project pulse",
-    description: "Recent commit activity and last push dates for HF-CYGG tracked project repositories.",
-    headerMeta: "last 10 commits / repo",
+    title: "项目脉搏",
+    description: "Total commits, stars, primary languages, and recent push dates across tracked repositories.",
+    headerMeta: "累计提交与 Stars",
     rows,
-    footer: `Updated ${updatedAt}`,
+    footer: `Synced ${updatedAt}`,
   });
 }
 
-function renderThemeImage(path, alt, theme) {
-  const source = escapeXml(`./${path}`);
+function renderPictureCard(cardPath, alt) {
+  const source = escapeXml(`./${cardPath}`);
   const description = escapeXml(alt);
 
-  return `<img width="49%" src="${source}#gh-${theme}-mode-only" alt="${description}" />`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="${source}#gh-dark-mode-only" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="${source}#gh-light-mode-only" /><img width="49%" src="${source}#gh-light-mode-only" alt="${description}" /></picture>`;
+}
+
+/**
+ * 统计北京时间（UTC+8）22:00–05:00 深夜提交，供底部书桌尾封实时副行使用。
+ */
+export function summarizeNightShift(commits = []) {
+  if (!Array.isArray(commits) || commits.length === 0) {
+    return null;
+  }
+
+  let nightCount = 0;
+  let validCount = 0;
+
+  for (const commit of commits) {
+    const date = new Date(commit?.date);
+    if (Number.isNaN(date.getTime())) {
+      continue;
+    }
+    validCount += 1;
+    const cstHour = (date.getUTCHours() + 8) % 24;
+    if (cstHour >= 22 || cstHour < 5) {
+      nightCount += 1;
+    }
+  }
+
+  if (validCount === 0) {
+    return null;
+  }
+
+  const latest = commits[0];
+  return {
+    latestRepo: repoShortName(latest?.repo),
+    latestDate: formatDate(latest?.date),
+    nightCount,
+    totalCount: validCount,
+    nightRatio: Math.round((nightCount / validCount) * 100),
+  };
+}
+
+/**
+ * 生成自然中文副行文案，直接排印在底部书桌尾封 SVG 内。
+ */
+export function formatNightSubline(summary) {
+  if (!summary || !summary.latestRepo) {
+    return "平时写点代码，拍点照片，飞飞无人机。";
+  }
+
+  return `最近更新于 ${summary.latestRepo}（${summary.latestDate}），近期约 ${summary.nightRatio}% 的提交在深夜。`;
 }
 
 export function renderActivityCardsEmbed({
   recentCardPath,
   pulseCardPath,
-  updatedAt,
 }) {
   const recentAlt = "HF-CYGG 最近项目提交动态卡片";
   const pulseAlt = "HF-CYGG 项目活跃度动态卡片";
 
   return `<div>
-  ${renderThemeImage(recentCardPath, recentAlt, "dark")}
-  ${renderThemeImage(pulseCardPath, pulseAlt, "dark")}
-  ${renderThemeImage(recentCardPath, recentAlt, "light")}
-  ${renderThemeImage(pulseCardPath, pulseAlt, "light")}
-</div>
-
-<sub>由 GitHub Actions 更新 · 仅统计已跟踪的公开项目仓库 · ${escapeXml(updatedAt)}</sub>`;
+  ${renderPictureCard(recentCardPath, recentAlt)}
+  ${renderPictureCard(pulseCardPath, pulseAlt)}
+</div>`;
 }

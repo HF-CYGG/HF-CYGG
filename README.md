@@ -1,142 +1,89 @@
-# ฅ^•ﻌ•^ฅ 夜喵cats
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/hero-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/hero-banner-light.svg" />
+  <img width="100%" src="./assets/generated/hero-banner-light.svg" alt="夜喵cats — HF-CYGG 个人主页封面" />
+</picture>
 
-> 平时写点代码，拍点照片，飞飞无人机。  
-> 深夜修 bug 的时候，有“他”一直陪着我。
+还在念书。写代码这件事，于我多半是从一些具体的麻烦开始的，有时是课表不好用，有时只是想把一张旧图在手机上修清楚。写完一个，往往又会顺手摸到下一个。
 
-`HF-CYGG` · Student · Android / Web Developer · Furry · China · he/him
+窗边的小家伙叫 **夜喵（YEMIAO）**。很多事情一个人做久了会发闷，有他在，夜里显得没那么空。
 
-[About](#about) · [Activity](#activity) · [Stack](#stack) · [Featured Projects](#featured-projects) · [How I Build](#how-i-build) · [Contact](#contact)
-
----
-
-## About
-
-我是 **夜喵cats**，一名喜欢从真实问题出发做项目的大学生。平时主要接触 Android、Web、后端和自动化，做过课程表、物资管理、出入库系统、本地图像超分和 QQNT 插件等项目。
-
-我会使用 AI 辅助开发，但更在意需求边界、数据质量、异常路径和长期维护。头像里的小家伙是“他”，也是另一个我——**夜喵 / YEMIAO**。
-
-## Activity
+## 项目
 
 <div>
-  <a href="https://github.com/HF-CYGG">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/github-overview.svg#gh-dark-mode-only" />
-      <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/github-overview.svg#gh-light-mode-only" />
-      <img width="49%" src="./assets/generated/github-overview.svg#gh-light-mode-only" alt="HF-CYGG 的公开仓库 Stars 与贡献统计" />
-    </picture>
-  </a>
-  <a href="https://github.com/HF-CYGG?tab=repositories">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/github-languages.svg#gh-dark-mode-only" />
-      <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/github-languages.svg#gh-light-mode-only" />
-      <img width="49%" src="./assets/generated/github-languages.svg#gh-light-mode-only" alt="HF-CYGG 的公开仓库语言占比" />
-    </picture>
-  </a>
+  <a href="https://github.com/HF-CYGG/Dawn-Course"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-dawn-course-dark.svg" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-dawn-course-light.svg" /><img width="49%" src="./assets/generated/featured-dawn-course-light.svg" alt="Dawn Course 破晓课程表真实界面与项目介绍" /></picture></a>
+  <a href="https://github.com/HF-CYGG/LumaSR"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-lumasr-dark.svg" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-lumasr-light.svg" /><img width="49%" src="./assets/generated/featured-lumasr-light.svg" alt="LumaSR 离线 AI 图像超分真实界面与项目介绍" /></picture></a>
+  <a href="https://github.com/HF-CYGG/Y-Link"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-y-link-dark.svg" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-y-link-light.svg" /><img width="49%" src="./assets/generated/featured-y-link-light.svg" alt="Y-Link 文创出入库系统真实工作台界面与项目介绍" /></picture></a>
+  <a href="https://github.com/HF-CYGG/EquipTrack"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-equiptrack-dark.svg" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-equiptrack-light.svg" /><img width="49%" src="./assets/generated/featured-equiptrack-light.svg" alt="EquipTrack 高校组织物资追踪系统流程与项目介绍" /></picture></a>
 </div>
 
+<details>
+<summary>其余几个仓库（CtxSift、qq-emote-deck、InfraCount 等）</summary>
+
+| 项目 | 说明 |
+| :--- | :--- |
+| **[CtxSift](https://github.com/HF-CYGG/CtxSift)** | 问题感知型上下文打包器，按任务筛选、脱敏并导出相关仓库文件，适配主流 AI 编程工具。 |
+| **[qq-emote-deck](https://github.com/HF-CYGG/qq-emote-deck)** | QQNT 表情包增强插件。 |
+| **[InfraCount](https://github.com/HF-CYGG/InfraCount)** | 硬件计数器数据统计后端。 |
+| **[Noctis-Portfolio](https://github.com/HF-CYGG/Noctis-Portfolio)** | 个人作品集页面。 |
+| **[Alist-sync](https://github.com/HF-CYGG/Alist-sync)** | Alist 同步相关脚本。 |
+| **[DawnCourse-ios](https://github.com/HF-CYGG/DawnCourse-ios)** | Dawn Course 的 iOS 端探索。 |
+
+</details>
+
+## 技术栈
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/craft-diagram-dark.svg" />
+  <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/craft-diagram-light.svg" />
+  <img width="100%" src="./assets/generated/craft-diagram-light.svg" alt="夜喵cats 的技术栈与对应项目" />
+</picture>
+
+## 动态
 
 <div>
-  <a href="https://tokscale.ai/u/HF-CYGG">
-    <img width="100%" src="https://tokscale.ai/api/embed/HF-CYGG/svg?rank=percent&tokens=full&cost=full" alt="HF-CYGG 的 Tokscale Token、成本、排名与贡献活动统计" />
-  </a>
+  <a href="https://github.com/HF-CYGG"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/github-overview.svg#gh-dark-mode-only" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/github-overview.svg#gh-light-mode-only" /><img width="49%" src="./assets/generated/github-overview.svg#gh-light-mode-only" alt="HF-CYGG 的公开仓库 Stars 与贡献统计" /></picture></a>
+  <a href="https://github.com/HF-CYGG?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/github-languages.svg#gh-dark-mode-only" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/github-languages.svg#gh-light-mode-only" /><img width="49%" src="./assets/generated/github-languages.svg#gh-light-mode-only" alt="HF-CYGG 的公开仓库语言占比" /></picture></a>
+</div>
+
+<div>
+  <a href="https://tokscale.ai/u/HF-CYGG"><img width="100%" src="https://tokscale.ai/api/embed/HF-CYGG/svg?rank=percent&amp;tokens=full&amp;cost=full" alt="HF-CYGG 的 Tokscale Token、成本、排名与贡献活动统计" /></a>
 </div>
 
 <!-- RECENT_ACTIVITY:START -->
 <div>
-  <img width="49%" src="./assets/generated/recent-project-commits.svg#gh-dark-mode-only" alt="HF-CYGG 最近项目提交动态卡片" />
-  <img width="49%" src="./assets/generated/project-pulse.svg#gh-dark-mode-only" alt="HF-CYGG 项目活跃度动态卡片" />
-  <img width="49%" src="./assets/generated/recent-project-commits.svg#gh-light-mode-only" alt="HF-CYGG 最近项目提交动态卡片" />
-  <img width="49%" src="./assets/generated/project-pulse.svg#gh-light-mode-only" alt="HF-CYGG 项目活跃度动态卡片" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/recent-project-commits.svg#gh-dark-mode-only" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/recent-project-commits.svg#gh-light-mode-only" /><img width="49%" src="./assets/generated/recent-project-commits.svg#gh-light-mode-only" alt="HF-CYGG 最近项目提交动态卡片" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/generated/project-pulse.svg#gh-dark-mode-only" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/project-pulse.svg#gh-light-mode-only" /><img width="49%" src="./assets/generated/project-pulse.svg#gh-light-mode-only" alt="HF-CYGG 项目活跃度动态卡片" /></picture>
 </div>
-
-<sub>由 GitHub Actions 更新 · 仅统计已跟踪的公开项目仓库 · 2026-12-14 22:01 UTC</sub>
 <!-- RECENT_ACTIVITY:END -->
 
-## Stack
-
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Cjava%2Cswift%2Candroidstudio%2Cvue%2Cnodejs%2Cdocker%2Cmysql%2Csqlite%2Clinux%2Cgit&amp;theme=dark&amp;perline=7" />
-  <source media="(prefers-color-scheme: light) and (max-width: 600px), (prefers-color-scheme: no-preference) and (max-width: 600px)" srcset="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Cjava%2Cswift%2Candroidstudio%2Cvue%2Cnodejs%2Cdocker%2Cmysql%2Csqlite%2Clinux%2Cgit&amp;theme=light&amp;perline=7" />
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Cjava%2Cswift%2Candroidstudio%2Cvue%2Cnodejs%2Cdocker%2Cmysql%2Csqlite%2Clinux%2Cgit&amp;theme=dark&amp;perline=14" />
-  <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Cjava%2Cswift%2Candroidstudio%2Cvue%2Cnodejs%2Cdocker%2Cmysql%2Csqlite%2Clinux%2Cgit&amp;theme=light&amp;perline=14" />
-  <img width="100%" src="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Cjava%2Cswift%2Candroidstudio%2Cvue%2Cnodejs%2Cdocker%2Cmysql%2Csqlite%2Clinux%2Cgit&amp;theme=light&amp;perline=14" alt="夜喵cats 的核心技术栈图标" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/night-rhythm-dark.svg" />
+  <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/night-rhythm-light.svg" />
+  <img width="100%" src="./assets/generated/night-rhythm-light.svg" alt="夜喵cats 24 小时提交节律（UTC+8）" />
 </picture>
 
-**Mobile**<br>
-`Android` · `Jetpack Compose` · `Room` · `Hilt` · `Flow` · `WorkManager`
+<br>
 
-**Web / Backend**<br>
-`Vue 3` · `Vite` · `Pinia` · `Node.js` · `Express` · `TypeORM` · `REST API`
-
-**Native / Delivery**<br>
-`Android NDK` · `ncnn` · `Vulkan` · `Docker` · `Linux` · `GitHub Actions`
-
-<sub>Currently exploring: SwiftUI · iOS Architecture · KMP · AI-assisted Code Review</sub>
-
-## Featured Projects
-
-<div>
-  <a href="https://github.com/HF-CYGG/Dawn-Course">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-dawn-course.svg#gh-dark-mode-only" />
-      <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-dawn-course.svg#gh-light-mode-only" />
-      <img width="49%" src="./assets/generated/featured-dawn-course.svg#gh-light-mode-only" alt="Dawn Course 项目介绍卡片" />
-    </picture>
-  </a>
-  <a href="https://github.com/HF-CYGG/Y-Link">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-y-link.svg#gh-dark-mode-only" />
-      <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-y-link.svg#gh-light-mode-only" />
-      <img width="49%" src="./assets/generated/featured-y-link.svg#gh-light-mode-only" alt="Y-Link 项目介绍卡片" />
-    </picture>
-  </a>
-  <a href="https://github.com/HF-CYGG/LumaSR">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-lumasr.svg#gh-dark-mode-only" />
-      <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-lumasr.svg#gh-light-mode-only" />
-      <img width="49%" src="./assets/generated/featured-lumasr.svg#gh-light-mode-only" alt="LumaSR 项目介绍卡片" />
-    </picture>
-  </a>
-  <a href="https://github.com/HF-CYGG/EquipTrack">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/featured-equiptrack.svg#gh-dark-mode-only" />
-      <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/featured-equiptrack.svg#gh-light-mode-only" />
-      <img width="49%" src="./assets/generated/featured-equiptrack.svg#gh-light-mode-only" alt="EquipTrack 项目介绍卡片" />
-    </picture>
-  </a>
-</div>
-
-## More Projects
-
-- **[qq-emote-deck](https://github.com/HF-CYGG/qq-emote-deck)** — QQNT 表情包增强插件。
-- **[InfraCount](https://github.com/HF-CYGG/InfraCount)** — 硬件计数器数据统计后端。
-- **[Alist-sync](https://github.com/HF-CYGG/Alist-sync)** — Alist 同步相关脚本。
-- **[Noctis-Portfolio](https://github.com/HF-CYGG/Noctis-Portfolio)** — 个人作品集页面。
-- **[DawnCourse-ios](https://github.com/HF-CYGG/DawnCourse-ios)** — Dawn Course 的 iOS 端探索。
-
-## How I Build
-
-**01 · 从真实问题开始**<br>
-先确认需要解决的流程、数据或使用场景，让项目从明确需求出发。
-
-**02 · 先让核心链路可靠运行**<br>
-在功能可用的基础上，继续打磨界面、数据流、异常处理与性能。
-
-**03 · 交付完整形态**<br>
-把想法做成可长期使用的 Android App、Web 服务、Docker 镜像或其他可交付成果。
-
-## Contact
-
-<p>
-  <a href="https://hf-cygg.github.io/Noctis-Portfolio/"><img src="https://img.shields.io/badge/Portfolio-Noctis-24292f?style=flat-square&amp;logo=githubpages&amp;logoColor=white" alt="访问 Noctis Portfolio" /></a>
-  <a href="https://github.com/HF-CYGG"><img src="https://img.shields.io/badge/GitHub-HF--CYGG-24292f?style=flat-square&amp;logo=github&amp;logoColor=white" alt="访问 HF-CYGG 的 GitHub 主页" /></a>
-  <a href="https://gitee.com/YeMiao_cats"><img src="https://img.shields.io/badge/Gitee-YeMiao__cats-24292f?style=flat-square&amp;logo=gitee&amp;logoColor=white" alt="访问夜喵cats的 Gitee 主页" /></a>
-  <a href="https://x.com/yyh163"><img src="https://img.shields.io/badge/X-%40yyh163-24292f?style=flat-square&amp;logo=x&amp;logoColor=white" alt="在 X 上关注夜喵cats" /></a>
-  <a href="mailto:yyh1677696627@outlook.com"><img src="https://img.shields.io/badge/Email-Outlook-24292f?style=flat-square&amp;logo=microsoftoutlook&amp;logoColor=white" alt="通过 Outlook 联系夜喵cats" /></a>
-</p>
-
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/footer-banner-dark.svg" />
+  <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/footer-banner-light.svg" />
+  <img width="100%" src="./assets/generated/footer-banner-light.svg" alt="漫漫长夜，慢慢写代码 — 深夜书桌尾封" />
+</picture>
 
 <p align="center">
-  <sub>漫漫长夜，慢慢写代码。</sub>
+  <samp>
+    <a href="https://github.com/HF-CYGG/HF-CYGG/issues/new?title=lamp%3A%20%E8%B7%AF%E8%BF%87%E7%82%B9%E4%B8%80%E7%9B%8F%E7%81%AF&amp;body=%E7%9B%B4%E6%8E%A5%E6%8F%90%E4%BA%A4%E5%8D%B3%E5%8F%AF%E7%82%B9%E4%BA%AE%E4%B9%A6%E6%A1%8C%E4%B8%8A%E7%9A%84%E7%81%AF%E3%80%82">点亮这盏灯</a>&emsp;
+    <a href="https://github.com/HF-CYGG/HF-CYGG/issues/new?title=note%3A%20&amp;body=%E5%9C%A8%E6%A0%87%E9%A2%98%20note%3A%20%E5%90%8E%E5%86%99%E4%B8%80%E5%8F%A5%E4%B8%8D%E8%B6%85%E8%BF%87%2040%20%E5%AD%97%E7%9A%84%E7%9F%AD%E8%AF%9D%EF%BC%8C%E6%8F%90%E4%BA%A4%E5%90%8E%E4%BC%9A%E8%87%AA%E5%8A%A8%E6%9B%B4%E6%96%B0%E5%88%B0%E4%B8%BB%E9%A1%B5%E5%B0%BE%E5%B0%81%E3%80%82">留一句纸条</a>
+  </samp>
+</p>
+
+<p align="center">
+  <samp>
+    <a href="https://hf-cygg.github.io/Noctis-Portfolio/">Portfolio</a>&emsp;
+    <a href="https://github.com/HF-CYGG">GitHub</a>&emsp;
+    <a href="https://gitee.com/YeMiao_cats">Gitee</a>&emsp;
+    <a href="https://x.com/yyh163">X</a>&emsp;
+    <a href="mailto:yyh1677696627@outlook.com">Email</a>
+  </samp>
 </p>

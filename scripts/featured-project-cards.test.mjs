@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs/promises";
 import test from "node:test";
 
 import {
@@ -6,40 +7,51 @@ import {
   renderFeaturedProjectCard,
 } from "./featured-project-cards.mjs";
 
-test("desktop featured project card is compact, theme-aware, and accessible", () => {
-  const svg = renderFeaturedProjectCard(FEATURED_PROJECTS[0]);
+test("featured project card renders clean editorial layout with real screenshot slot", () => {
+  const darkSvg = renderFeaturedProjectCard(FEATURED_PROJECTS[0], {
+    theme: "dark",
+    previewDataUri: "data:image/jpeg;base64,DARKSHOT",
+    releaseTag: "v1.0.6.1",
+  });
+  const lightSvg = renderFeaturedProjectCard(FEATURED_PROJECTS[0], {
+    theme: "light",
+    previewDataUri: "data:image/jpeg;base64,LIGHTSHOT",
+  });
 
-  assert.match(svg, /^<svg\b/);
-  assert.match(svg, /width="415" height="118"/);
-  assert.match(svg, /role="img"/);
-  assert.match(svg, /aria-labelledby="title description"/);
-  assert.match(svg, /id="gh-dark-mode-only"/);
-  assert.match(svg, /@media \(prefers-color-scheme: dark\)/);
-  assert.match(svg, /#gh-dark-mode-only:target \.card/);
-  assert.match(svg, /Dawn Course \/ 破晓课程表/);
-  assert.match(svg, /教务导入 · 提醒组件 · 备份同步/);
-  assert.match(svg, /Kotlin/);
-  assert.match(svg, /Jetpack Compose/);
-  assert.match(svg, /打开仓库 ↗/);
-  assert.doesNotMatch(svg, /<foreignObject|<script/);
+  for (const svg of [darkSvg, lightSvg]) {
+    assert.match(svg, /^<svg\b/);
+    assert.match(svg, /width="414" height="176"/);
+    assert.match(svg, /role="img"/);
+    assert.match(svg, /Dawn Course/);
+    assert.match(svg, /开源 Android 课程表/);
+    assert.doesNotMatch(svg, /accent-line|打开仓库 ↗|01 · ANDROID/);
+    assert.doesNotMatch(svg, /<foreignObject|<script/);
+  }
+
+  assert.match(darkSvg, /v1\.0\.6\.1/);
+  assert.doesNotMatch(lightSvg, /class="release-text"/);
+
+  assert.match(darkSvg, /data:image\/jpeg;base64,DARKSHOT/);
+  assert.match(lightSvg, /data:image\/jpeg;base64,LIGHTSHOT/);
+  assert.match(lightSvg, /#faf9f5/);
 });
 
-test("mobile featured project card preserves readable text instead of shrinking desktop art", () => {
-  const svg = renderFeaturedProjectCard(FEATURED_PROJECTS[2], { mobile: true });
+test("EquipTrack renders editorial workflow diagram when no screenshot is attached", () => {
+  const svg = renderFeaturedProjectCard(FEATURED_PROJECTS[3], { theme: "dark" });
 
-  assert.match(svg, /width="180" height="150"/);
-  assert.match(svg, /完全离线的 Android AI 图像超分工具/);
-  assert.match(svg, /分块处理 · 超大图导出/);
-  assert.match(svg, /OOM 保护 · 多模型稳定性/);
-  assert.match(svg, /Android NDK/);
-  assert.match(svg, /Vulkan/);
+  assert.match(svg, /EquipTrack/);
+  assert.match(svg, /登记入库/);
+  assert.match(svg, /借用申请/);
+  assert.match(svg, /权限审批/);
+  assert.match(svg, /归还核验/);
+  assert.doesNotMatch(svg, /<image\b/);
 });
 
 test("featured projects form an even two-by-two set", () => {
   assert.equal(FEATURED_PROJECTS.length, 4);
   assert.deepEqual(
     FEATURED_PROJECTS.map((project) => project.slug),
-    ["dawn-course", "y-link", "lumasr", "equiptrack"]
+    ["dawn-course", "lumasr", "y-link", "equiptrack"]
   );
 });
 
@@ -54,4 +66,14 @@ test("featured project card escapes user-visible content", () => {
   assert.match(svg, /safe &lt;text&gt;/);
   assert.match(svg, /second &amp; line/);
   assert.doesNotMatch(svg, /A <B>/);
+});
+
+test("generated featured project cards embed inline screenshots for screenshot-backed projects", async () => {
+  for (const slug of ["dawn-course", "lumasr", "y-link"]) {
+    const svg = await fs.readFile(
+      new URL(`../assets/generated/featured-${slug}-dark.svg`, import.meta.url),
+      "utf8"
+    );
+    assert.match(svg, /href="data:image\/jpeg;base64,[A-Za-z0-9+/=]{100,}"/);
+  }
 });
