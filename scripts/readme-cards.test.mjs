@@ -7,6 +7,7 @@ import {
   renderActivityCardsEmbed,
   renderProjectPulseCard,
   renderRecentCommitsCard,
+  resolveActivityPulse,
   selectDiverseCommits,
   summarizeNightShift,
 } from "./readme-cards.mjs";
@@ -141,6 +142,40 @@ test("night shift summary formats natural Chinese footer subline", () => {
   );
 });
 
+test("resolveActivityPulse classifies warm, steady, quiet, and resting tiers accurately", () => {
+  const now = new Date("2026-12-15T08:00:00Z");
+
+  const warm = summarizeNightShift(
+    [{ repo: "HF-CYGG/LumaSR", date: "2026-12-15T05:30:00Z" }],
+    now
+  );
+  assert.equal(warm.activityState, "warm");
+  assert.equal(formatNightSubline(warm), "刚刚动过 LumaSR，杯里的茶还是热的。");
+
+  const steady = summarizeNightShift(
+    [{ repo: "HF-CYGG/Y-Link", date: "2026-12-14T16:00:00Z" }],
+    now
+  );
+  assert.equal(steady.activityState, "steady");
+  assert.match(formatNightSubline(steady), /最近更新于 Y-Link/);
+
+  const quiet = summarizeNightShift(
+    [{ repo: "HF-CYGG/Dawn-Course", date: "2026-12-08T10:00:00Z" }],
+    now
+  );
+  assert.equal(quiet.activityState, "quiet");
+  assert.match(formatNightSubline(quiet), /这几天没怎么动键盘/);
+
+  const resting = summarizeNightShift(
+    [{ repo: "HF-CYGG/EquipTrack", date: "2026-11-20T10:00:00Z" }],
+    now
+  );
+  assert.equal(resting.activityState, "resting");
+  assert.match(formatNightSubline(resting), /夜喵正在窗边打盹/);
+
+  assert.equal(resolveActivityPulse([], now).state, "resting");
+});
+
 test("README follows four-act editorial architecture with preserved core stats and real screenshots", async () => {
   const readme = await fs.readFile(new URL("../README.md", import.meta.url), "utf8");
 
@@ -165,6 +200,9 @@ test("README follows four-act editorial architecture with preserved core stats a
   assert.match(readme, /assets\/generated\/footer-banner-light\.svg/);
   assert.match(readme, /assets\/generated\/night-rhythm-dark\.svg/);
   assert.match(readme, /assets\/generated\/night-rhythm-light\.svg/);
+  assert.match(readme, /<!-- GUESTBOOK_DRAWER:START -->/);
+  assert.match(readme, /assets\/generated\/guestbook-constellation-dark\.svg/);
+  assert.match(readme, /assets\/generated\/guestbook-constellation-light\.svg/);
   assert.match(readme, /issues\/new\?title=lamp%3A/);
   assert.match(readme, /issues\/new\?title=note%3A/);
 

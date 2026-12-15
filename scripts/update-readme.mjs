@@ -1,9 +1,15 @@
 import fs from "node:fs/promises";
 
+import { computeSolarTerm, resolveSunTimes } from "./almanac.mjs";
 import {
   FEATURED_PROJECTS,
   writeFeaturedProjectCards,
 } from "./featured-project-cards.mjs";
+import {
+  loadGuestbook,
+  syncGuestbookDrawerInReadme,
+  writeGuestConstellationSvgs,
+} from "./guestbook.mjs";
 import { writeHeroBanners } from "./hero-banner.mjs";
 import {
   fetchLatestReleaseTag,
@@ -163,10 +169,21 @@ async function main() {
 
   const now = new Date();
   const updatedAt = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
-  const footerSubline = formatNightSubline(summarizeNightShift(allCommits));
+  const nightSummary = summarizeNightShift(allCommits, now);
+  const footerSubline = formatNightSubline(nightSummary);
+  const activityState = nightSummary?.activityState ?? "resting";
   const weatherNote = formatWeatherNote(weather, now);
-  const timePeriod = resolveTimePeriod(now);
+  const solarTerm = computeSolarTerm(now);
+  const sunTimes = resolveSunTimes({
+    now,
+    sunrise: weather?.sunrise ?? null,
+    sunset: weather?.sunset ?? null,
+  });
+  const timePeriod = resolveTimePeriod(now, sunTimes);
   const weatherKind = weather ? classifyWeatherKind(weather.code) : "clear";
+  const windSpeed = weather?.windSpeed ?? null;
+  const windDirection = weather?.windDirection ?? null;
+  const guestbook = await loadGuestbook();
 
   await fs.mkdir(GENERATED_DIR, { recursive: true });
   await Promise.all([
@@ -178,15 +195,38 @@ async function main() {
       PROJECT_PULSE_CARD_PATH,
       renderProjectPulseCard(activeRepos, { updatedAt })
     ),
-    writeNightRhythmSvgs(allCommits, undefined, now),
+    writeNightRhythmSvgs(allCommits, undefined, {
+      now,
+      timePeriod,
+      weatherKind,
+      weatherNote,
+      sunrise: sunTimes.sunrise,
+      sunset: sunTimes.sunset,
+    }),
     writeFeaturedProjectCards({ releases }),
     writeHeroBanners({
       profileStatus,
       footerSubline,
       weatherNote,
+      solarTerm: solarTerm.name,
       timePeriod,
       weatherKind,
+      windSpeed,
+      windDirection,
+      sunrise: sunTimes.sunrise,
+      sunset: sunTimes.sunset,
+      activityState,
+      lampCount: guestbook.lampCount,
+      latestNote: guestbook.notes[0] ?? null,
       persistLiveState: true,
+    }),
+    writeGuestConstellationSvgs(guestbook, undefined, {
+      weatherKind,
+      timePeriod,
+      solarTerm: solarTerm.name,
+      windSpeed,
+      windDirection,
+      activityState,
     }),
   ]);
 
@@ -211,6 +251,7 @@ async function main() {
   if (nextReadme !== readme) {
     await fs.writeFile(README_PATH, nextReadme);
   }
+  await syncGuestbookDrawerInReadme(guestbook, README_PATH);
 }
 
 main().catch((error) => {

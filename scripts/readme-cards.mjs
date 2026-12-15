@@ -300,16 +300,64 @@ function renderPictureCard(cardPath, alt) {
   return `<picture><source media="(prefers-color-scheme: dark)" srcset="${source}#gh-dark-mode-only" /><source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="${source}#gh-light-mode-only" /><img width="49%" src="${source}#gh-light-mode-only" alt="${description}" /></picture>`;
 }
 
+export const ACTIVITY_PULSE_STATES = ["warm", "steady", "quiet", "resting"];
+
 /**
- * 统计北京时间（UTC+8）22:00–05:00 深夜提交，供底部书桌尾封实时副行使用。
+ * 根据最近一次公开提交距当前时刻的小时数，推导书桌与夜喵的真实活跃脉搏档位：
+ * - warm（<= 6h）：刚写完，茶还热着
+ * - steady（6–72h）：常在桌边
+ * - quiet（3–14 天）：这几天没怎么动键盘
+ * - resting（> 14 天或无样本）：窗边打盹，茶杯保留一丝极淡余温
  */
-export function summarizeNightShift(commits = []) {
+export function resolveActivityPulse(commits = [], now = new Date()) {
+  const nowDate = now instanceof Date ? now : new Date(now);
+  const nowMs = Number.isNaN(nowDate.getTime()) ? Date.now() : nowDate.getTime();
+
+  let latestMs = -Infinity;
+  let commitsLast24h = 0;
+
+  for (const commit of commits) {
+    const t = new Date(commit?.date).getTime();
+    if (Number.isNaN(t)) continue;
+    if (t > latestMs) latestMs = t;
+    if (nowMs - t >= 0 && nowMs - t <= 24 * 3600 * 1000) {
+      commitsLast24h += 1;
+    }
+  }
+
+  if (!Number.isFinite(latestMs)) {
+    return { state: "resting", hoursSinceLastCommit: null, commitsLast24h: 0 };
+  }
+
+  const hoursSinceLastCommit = Math.max(0, (nowMs - latestMs) / 3600000);
+  let state = "resting";
+  if (hoursSinceLastCommit <= 6) {
+    state = "warm";
+  } else if (hoursSinceLastCommit <= 72) {
+    state = "steady";
+  } else if (hoursSinceLastCommit <= 14 * 24) {
+    state = "quiet";
+  }
+
+  return {
+    state,
+    hoursSinceLastCommit: Number(hoursSinceLastCommit.toFixed(1)),
+    commitsLast24h,
+  };
+}
+
+/**
+ * 统计北京时间（UTC+8）22:00–05:00 深夜提交，并可选按当前时刻推导提交脉搏档位。
+ */
+export function summarizeNightShift(commits = [], now = null) {
   if (!Array.isArray(commits) || commits.length === 0) {
     return null;
   }
 
   let nightCount = 0;
   let validCount = 0;
+  let latest = null;
+  let latestMs = -Infinity;
 
   for (const commit of commits) {
     const date = new Date(commit?.date);
@@ -317,6 +365,10 @@ export function summarizeNightShift(commits = []) {
       continue;
     }
     validCount += 1;
+    if (date.getTime() > latestMs) {
+      latestMs = date.getTime();
+      latest = commit;
+    }
     const cstHour = (date.getUTCHours() + 8) % 24;
     if (cstHour >= 22 || cstHour < 5) {
       nightCount += 1;
@@ -327,22 +379,35 @@ export function summarizeNightShift(commits = []) {
     return null;
   }
 
-  const latest = commits[0];
+  const pulse = now ? resolveActivityPulse(commits, now) : null;
   return {
     latestRepo: repoShortName(latest?.repo),
     latestDate: formatDate(latest?.date),
     nightCount,
     totalCount: validCount,
     nightRatio: Math.round((nightCount / validCount) * 100),
+    activityState: pulse ? pulse.state : undefined,
+    hoursSinceLastCommit: pulse ? pulse.hoursSinceLastCommit : undefined,
   };
 }
 
 /**
- * 生成自然中文副行文案，直接排印在底部书桌尾封 SVG 内。
+ * 生成自然中文副行文案，按提交脉搏档位柔和变化并排印在底部书桌尾封 SVG 内。
  */
 export function formatNightSubline(summary) {
   if (!summary || !summary.latestRepo) {
     return "平时写点代码，拍点照片，飞飞无人机。";
+  }
+
+  const state = summary.activityState;
+  if (state === "warm") {
+    return `刚刚动过 ${summary.latestRepo}，杯里的茶还是热的。`;
+  }
+  if (state === "quiet") {
+    return `最近更新于 ${summary.latestRepo}（${summary.latestDate}），这几天没怎么动键盘。`;
+  }
+  if (state === "resting") {
+    return `上次落笔在 ${summary.latestRepo}（${summary.latestDate}），夜喵正在窗边打盹。`;
   }
 
   return `最近更新于 ${summary.latestRepo}（${summary.latestDate}），近期约 ${summary.nightRatio}% 的提交在深夜。`;

@@ -6,7 +6,28 @@
  */
 
 const TAIAN_WEATHER_URL =
-  "https://api.open-meteo.com/v1/forecast?latitude=36.19&longitude=117.12&current=temperature_2m,weather_code,is_day&timezone=Asia%2FShanghai";
+  "https://api.open-meteo.com/v1/forecast?latitude=36.19&longitude=117.12&current=temperature_2m,weather_code,is_day,wind_speed_10m,wind_direction_10m&daily=sunrise,sunset&forecast_days=1&timezone=Asia%2FShanghai";
+
+/**
+ * 从 Open-Meteo 本地时间字符串（如 "2026-12-15T07:14"）提取 "HH:MM"。
+ */
+export function extractLocalClock(isoLike) {
+  const matched = String(isoLike ?? "").trim().match(/(?:T|\s|^)(\d{2}:\d{2})/);
+  return matched ? matched[1] : null;
+}
+
+const WIND_COMPASS = ["北风", "东北风", "东风", "东南风", "南风", "西南风", "西风", "西北风"];
+
+/**
+ * 将气象风向角（0°=正北、90°=正东）映射为中文八方位风向词。
+ */
+export function describeWindDirection(deg) {
+  if (deg === null || deg === undefined || deg === "") return "微风";
+  const numeric = Number(deg);
+  if (!Number.isFinite(numeric)) return "微风";
+  const norm = ((numeric % 360) + 360) % 360;
+  return WIND_COMPASS[Math.round(norm / 45) % 8];
+}
 
 const WMO_LABELS = new Map([
   [0, "晴"],
@@ -90,11 +111,26 @@ export async function fetchTaianWeather(fetchImpl = fetch) {
     if (!current || typeof current.temperature_2m !== "number") {
       return null;
     }
+    const daily = body?.daily;
+    const sunrise = extractLocalClock(
+      Array.isArray(daily?.sunrise) ? daily.sunrise[0] : daily?.sunrise
+    );
+    const sunset = extractLocalClock(
+      Array.isArray(daily?.sunset) ? daily.sunset[0] : daily?.sunset
+    );
     return {
       temperature: current.temperature_2m,
       code: current.weather_code,
       label: describeWeatherCode(current.weather_code),
       isDay: current.is_day === 1,
+      windSpeed:
+        typeof current.wind_speed_10m === "number" ? current.wind_speed_10m : null,
+      windDirection:
+        typeof current.wind_direction_10m === "number"
+          ? current.wind_direction_10m
+          : null,
+      sunrise,
+      sunset,
     };
   } catch {
     return null;

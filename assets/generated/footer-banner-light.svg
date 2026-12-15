@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" role="img" aria-labelledby="title description">
   <title id="title">漫漫长夜，慢慢写代码。</title>
-  <desc id="description">漫漫长夜，慢慢写代码。 最近更新于 Y-Link（2026-11-22），近期约 34% 的提交在深夜。 泰安 07:54 · 晴 -5°C 路过可以点亮这盏灯，或留一句纸条</desc>
+  <desc id="description">漫漫长夜，慢慢写代码。 上次落笔在 Y-Link（2026-11-22），夜喵正在窗边打盹。 泰安 07:54 · 晴 -5°C · 大雪 路过可以点亮这盏灯，或留一句纸条</desc>
   <defs>
     <clipPath id="footer-clip-light">
       <rect x="0.5" y="0.5" width="839" height="151" rx="10" />
@@ -23,8 +23,8 @@
     
     <linearGradient id="wx-steam-grad-footer-light" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#c7c0b4" stop-opacity="0" />
-      <stop offset="25%" stop-color="#c7c0b4" stop-opacity="0.62" />
-      <stop offset="68%" stop-color="#c7c0b4" stop-opacity="0.34" />
+      <stop offset="25%" stop-color="#c7c0b4" stop-opacity="0.19" />
+      <stop offset="68%" stop-color="#c7c0b4" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#c7c0b4" stop-opacity="0" />
     </linearGradient>
     <filter id="wx-steam-blur-footer-light" x="-120%" y="-160%" width="340%" height="420%">
@@ -147,10 +147,10 @@
   <g clip-path="url(#window-weather-clip-footer-light)" aria-hidden="true">
     
   </g>
-  <g filter="url(#wx-steam-blur-footer-light)" aria-hidden="true">
-    <path class="wx-steam wx-steam-a" d="M687,53 C682,42.2 695,32.599999999999994 689,23" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3" stroke-linecap="round" style="animation-duration:4.4s;animation-delay:-0.8s" />
-    <path class="wx-steam wx-steam-b" d="M694,52 C699,41.6 688,31.400000000000002 694,21.799999999999997" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:5.5s;animation-delay:-2.9s" />
-    <path class="wx-steam wx-steam-a" d="M691,51 C687,40.4 696,29.599999999999998 690,24.8" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:6.7s;animation-delay:-4.6s" />
+  <g filter="url(#wx-steam-blur-footer-light)" data-activity="resting" aria-hidden="true">
+    <path class="wx-steam wx-steam-a" d="M687,53 C682,42.2 695,32.599999999999994 689,23" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3" stroke-linecap="round" style="animation-duration:6.07s;animation-delay:-0.8s" />
+    <path class="wx-steam wx-steam-b" d="M694,52 C699,41.6 688,31.400000000000002 694,21.799999999999997" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:7.59s;animation-delay:-2.9s" />
+    <path class="wx-steam wx-steam-a" d="M691,51 C687,40.4 696,29.599999999999998 690,24.8" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:9.25s;animation-delay:-4.6s" />
   </g>
   
     <rect x="0" y="0" width="840" height="152" fill="url(#footer-scrim-light)" />
@@ -158,8 +158,8 @@
   <rect class="frame-border" x="0.5" y="0.5" width="839" height="151" rx="10" />
 
   <rect class="rule" x="36" y="34" width="22" height="2" rx="1" />
-  <text class="weather" x="68" y="38">泰安 07:54 · 晴 -5°C</text>
+  <text class="weather" x="68" y="38">泰安 07:54 · 晴 -5°C · 大雪</text>
   <text class="headline" x="36" y="68">漫漫长夜，慢慢写代码。</text>
-  <text class="subline" x="36" y="94">最近更新于 Y-Link（2026-11-22），近期约 34% 的提交在深夜。</text>
+  <text class="subline" x="36" y="94">上次落笔在 Y-Link（2026-11-22），夜喵正在窗边打盹。</text>
   <text class="lamp" x="36" y="122">路过可以点亮这盏灯，或留一句纸条</text>
 </svg>

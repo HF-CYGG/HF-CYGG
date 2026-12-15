@@ -24,8 +24,8 @@
     
     <linearGradient id="wx-steam-grad-hero-light" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#c7c0b4" stop-opacity="0" />
-      <stop offset="25%" stop-color="#c7c0b4" stop-opacity="0.62" />
-      <stop offset="68%" stop-color="#c7c0b4" stop-opacity="0.34" />
+      <stop offset="25%" stop-color="#c7c0b4" stop-opacity="0.19" />
+      <stop offset="68%" stop-color="#c7c0b4" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#c7c0b4" stop-opacity="0" />
     </linearGradient>
     <filter id="wx-steam-blur-hero-light" x="-120%" y="-160%" width="340%" height="420%">
@@ -151,10 +151,10 @@
   <g clip-path="url(#window-weather-clip-hero-light)" aria-hidden="true">
     
   </g>
-  <g filter="url(#wx-steam-blur-hero-light)" aria-hidden="true">
-    <path class="wx-steam wx-steam-a" d="M632,141 C627,130.92 640,121.96 634,113" fill="none" stroke="url(#wx-steam-grad-hero-light)" stroke-width="3" stroke-linecap="round" style="animation-duration:4.4s;animation-delay:-0.8s" />
-    <path class="wx-steam wx-steam-b" d="M639,140 C644,130.36 633,120.84 639,111.88" fill="none" stroke="url(#wx-steam-grad-hero-light)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:5.5s;animation-delay:-2.9s" />
-    <path class="wx-steam wx-steam-a" d="M636,139 C632,129.24 641,119.16 635,114.68" fill="none" stroke="url(#wx-steam-grad-hero-light)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:6.7s;animation-delay:-4.6s" />
+  <g filter="url(#wx-steam-blur-hero-light)" data-activity="resting" aria-hidden="true">
+    <path class="wx-steam wx-steam-a" d="M632,141 C627,130.92 640,121.96 634,113" fill="none" stroke="url(#wx-steam-grad-hero-light)" stroke-width="3" stroke-linecap="round" style="animation-duration:6.07s;animation-delay:-0.8s" />
+    <path class="wx-steam wx-steam-b" d="M639,140 C644,130.36 633,120.84 639,111.88" fill="none" stroke="url(#wx-steam-grad-hero-light)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:7.59s;animation-delay:-2.9s" />
+    <path class="wx-steam wx-steam-a" d="M636,139 C632,129.24 641,119.16 635,114.68" fill="none" stroke="url(#wx-steam-grad-hero-light)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:9.25s;animation-delay:-4.6s" />
   </g>
   
     <rect x="0" y="0" width="840" height="210" fill="url(#hero-scrim-light)" />

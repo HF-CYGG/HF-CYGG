@@ -47,6 +47,7 @@ export function renderHeroBanner({
   profileStatus = null,
   timePeriod = "night",
   weatherKind = "clear",
+  activityState = "steady",
   backgroundDataUri = null,
   hasDedicatedPeriodArt = false,
   hasDedicatedWeatherArt = false,
@@ -77,6 +78,7 @@ export function renderHeroBanner({
     theme,
     hasDedicatedPeriodArt,
     hasDedicatedWeatherArt,
+    activityState,
   });
 
   const backgroundMarkup = backgroundDataUri
@@ -155,8 +157,10 @@ export function renderFooterBanner({
   theme = "dark",
   subline = FOOTER_CONFIG.fallbackSubline,
   weatherNote = null,
+  solarTerm = null,
   timePeriod = "night",
   weatherKind = "clear",
+  activityState = "steady",
   lampCount = 0,
   latestNote = null,
   config = FOOTER_CONFIG,
@@ -189,6 +193,7 @@ export function renderFooterBanner({
     theme,
     hasDedicatedPeriodArt,
     hasDedicatedWeatherArt,
+    activityState,
   });
 
   const backgroundMarkup = backgroundDataUri
@@ -199,14 +204,20 @@ export function renderFooterBanner({
   </g>`
     : `<rect class="fallback-bg" x="0.5" y="0.5" width="${FOOTER_WIDTH - 1}" height="${FOOTER_HEIGHT - 1}" rx="${CARD_RADIUS}" />`;
 
-  const weatherMarkup = weatherNote
-    ? `<text class="weather" x="68" y="38">${escapeXml(weatherNote)}</text>`
+  const cleanWeather = String(weatherNote ?? "").trim();
+  const cleanTerm = String(solarTerm ?? "").trim();
+  const weatherDisplay =
+    cleanWeather && cleanTerm && !cleanWeather.includes(cleanTerm)
+      ? `${cleanWeather} · ${cleanTerm}`
+      : cleanWeather || (cleanTerm ? `泰安 · ${cleanTerm}` : "");
+  const weatherMarkup = weatherDisplay
+    ? `<text class="weather" x="68" y="38">${escapeXml(weatherDisplay)}</text>`
     : "";
   const lampLine = buildLampMetaLine({ lampCount, latestNote });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${FOOTER_WIDTH}" height="${FOOTER_HEIGHT}" viewBox="0 0 ${FOOTER_WIDTH} ${FOOTER_HEIGHT}" role="img" aria-labelledby="title description">
   <title id="title">${escapeXml(config.headline)}</title>
-  <desc id="description">${escapeXml([config.headline, subline, weatherNote, lampLine].filter(Boolean).join(" "))}</desc>
+  <desc id="description">${escapeXml([config.headline, subline, weatherDisplay, lampLine].filter(Boolean).join(" "))}</desc>
   <defs>
     <clipPath id="${clipId}">
       <rect x="0.5" y="0.5" width="${FOOTER_WIDTH - 1}" height="${FOOTER_HEIGHT - 1}" rx="${CARD_RADIUS}" />
@@ -257,8 +268,14 @@ export async function writeHeroBanners({
   profileStatus,
   footerSubline,
   weatherNote,
+  solarTerm,
   timePeriod,
   weatherKind,
+  windSpeed,
+  windDirection,
+  sunrise,
+  sunset,
+  activityState,
   lampCount,
   latestNote,
   persistLiveState = false,
@@ -281,10 +298,22 @@ export async function writeHeroBanners({
       : cached.footerSubline ?? FOOTER_CONFIG.fallbackSubline;
   const resolvedWeather =
     weatherNote !== undefined ? weatherNote : cached.weatherNote ?? null;
+  const resolvedSolarTerm =
+    solarTerm !== undefined ? solarTerm : cached.solarTerm ?? null;
   const resolvedPeriod =
     timePeriod !== undefined ? timePeriod : cached.timePeriod ?? resolveTimePeriod();
   const resolvedKind =
     weatherKind !== undefined ? weatherKind : cached.weatherKind ?? "clear";
+  const resolvedWindSpeed =
+    windSpeed !== undefined ? windSpeed : cached.windSpeed ?? null;
+  const resolvedWindDirection =
+    windDirection !== undefined ? windDirection : cached.windDirection ?? null;
+  const resolvedSunrise =
+    sunrise !== undefined ? sunrise : cached.sunrise ?? null;
+  const resolvedSunset =
+    sunset !== undefined ? sunset : cached.sunset ?? null;
+  const resolvedActivityState =
+    activityState !== undefined ? activityState : cached.activityState ?? "steady";
 
   if (persistLiveState) {
     await fs.writeFile(
@@ -294,8 +323,14 @@ export async function writeHeroBanners({
           profileStatus: resolvedProfileStatus,
           footerSubline: resolvedSubline,
           weatherNote: resolvedWeather,
+          solarTerm: resolvedSolarTerm,
           timePeriod: resolvedPeriod,
           weatherKind: resolvedKind,
+          windSpeed: resolvedWindSpeed,
+          windDirection: resolvedWindDirection,
+          sunrise: resolvedSunrise,
+          sunset: resolvedSunset,
+          activityState: resolvedActivityState,
         },
         null,
         2
@@ -349,6 +384,7 @@ export async function writeHeroBanners({
         profileStatus: resolvedProfileStatus,
         timePeriod: resolvedPeriod,
         weatherKind: resolvedKind,
+        activityState: resolvedActivityState,
         backgroundDataUri: heroDarkAsset.dataUri,
         hasDedicatedPeriodArt: heroDarkAsset.hasDedicatedPeriodArt,
         hasDedicatedWeatherArt: heroDarkAsset.hasDedicatedWeatherArt,
@@ -361,6 +397,7 @@ export async function writeHeroBanners({
         profileStatus: resolvedProfileStatus,
         timePeriod: resolvedPeriod,
         weatherKind: resolvedKind,
+        activityState: resolvedActivityState,
         backgroundDataUri: heroLightAsset.dataUri,
         hasDedicatedPeriodArt: heroLightAsset.hasDedicatedPeriodArt,
         hasDedicatedWeatherArt: heroLightAsset.hasDedicatedWeatherArt,
@@ -372,8 +409,10 @@ export async function writeHeroBanners({
         theme: "dark",
         subline: resolvedSubline,
         weatherNote: resolvedWeather,
+        solarTerm: resolvedSolarTerm,
         timePeriod: resolvedPeriod,
         weatherKind: resolvedKind,
+        activityState: resolvedActivityState,
         lampCount: resolvedLampCount,
         latestNote: resolvedLatestNote,
         backgroundDataUri: footerDarkAsset.dataUri,
@@ -387,8 +426,10 @@ export async function writeHeroBanners({
         theme: "light",
         subline: resolvedSubline,
         weatherNote: resolvedWeather,
+        solarTerm: resolvedSolarTerm,
         timePeriod: resolvedPeriod,
         weatherKind: resolvedKind,
+        activityState: resolvedActivityState,
         lampCount: resolvedLampCount,
         latestNote: resolvedLatestNote,
         backgroundDataUri: footerLightAsset.dataUri,

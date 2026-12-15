@@ -39,7 +39,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "docs: update guestbook lamp"
-          file_pattern: assets/guestbook.json assets/generated/footer-banner-*.svg
+          file_pattern: assets/guestbook.json assets/generated/footer-banner-*.svg assets/generated/guestbook-constellation-*.svg README.md
 
       - name: Reply and close guestbook issue
         if: steps.guestbook.outputs.handled == 'true'
@@ -52,7 +52,7 @@ jobs:
               owner,
               repo,
               issue_number,
-              body: "已收到，书桌上的灯和主页尾封已经更新。谢谢你深夜路过这里。"
+              body: "已收到，书桌上的灯和路过星图已经更新。谢谢你路过这里。"
             });
             await github.rest.issues.update({
               owner,

@@ -58,8 +58,17 @@ test("footer banner renders closing desk artwork with weather, subline, and gues
   assert.match(svg, /最新纸条 @alice：喜欢你的课程表（已有 7 次点灯）/);
   assert.match(svg, /data:image\/jpeg;base64,CCCC/);
 
-  const zeroLamp = renderFooterBanner({ theme: "light", lampCount: 0 });
+  const zeroLamp = renderFooterBanner({
+    theme: "light",
+    lampCount: 0,
+    weatherNote: "泰安 07:54 · 晴 -5°C",
+    solarTerm: "大雪",
+    activityState: "resting",
+    backgroundDataUri: "data:image/jpeg;base64,DDDD",
+  });
   assert.match(zeroLamp, /路过可以点亮这盏灯，或留一句纸条/);
+  assert.match(zeroLamp, /泰安 07:54 · 晴 -5°C · 大雪/);
+  assert.match(zeroLamp, /data-activity="resting"/);
 });
 
 test("hero and footer banners fall back cleanly without background images and escape text", () => {

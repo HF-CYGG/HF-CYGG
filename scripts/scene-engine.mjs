@@ -4,14 +4,33 @@ import path from "node:path";
 import { loadImageDataUri } from "./theme-tokens.mjs";
 
 /**
- * 按北京时间（UTC+8）划分 4 个自然天色时段。
+ * 按北京时间（UTC+8）划分 4 个自然天色时段；
+ * 传入泰安实时日出/日落（{ sunriseHour, sunsetHour }）时按真实晨昏线动态划分。
  */
-export function resolveTimePeriod(now = new Date()) {
+export function resolveTimePeriod(now = new Date(), sunTimes = null) {
   const d = now instanceof Date ? now : new Date(now);
   if (Number.isNaN(d.getTime())) {
     return "night";
   }
-  const cstHour = (d.getUTCHours() + 8) % 24;
+  const shifted = new Date(d.getTime() + 8 * 3600 * 1000);
+  const cstFloat = shifted.getUTCHours() + shifted.getUTCMinutes() / 60;
+
+  if (
+    sunTimes &&
+    typeof sunTimes.sunriseHour === "number" &&
+    typeof sunTimes.sunsetHour === "number"
+  ) {
+    const dawnStart = sunTimes.sunriseHour - 0.75;
+    const dayStart = sunTimes.sunriseHour + 1.5;
+    const duskStart = sunTimes.sunsetHour - 0.75;
+    const nightStart = sunTimes.sunsetHour + 1.0;
+    if (cstFloat >= dawnStart && cstFloat < dayStart) return "dawn";
+    if (cstFloat >= dayStart && cstFloat < duskStart) return "day";
+    if (cstFloat >= duskStart && cstFloat < nightStart) return "dusk";
+    return "night";
+  }
+
+  const cstHour = Math.floor(cstFloat);
   if (cstHour >= 5 && cstHour < 9) return "dawn";
   if (cstHour >= 9 && cstHour < 17) return "day";
   if (cstHour >= 17 && cstHour < 20) return "dusk";
@@ -529,14 +548,27 @@ function buildImmersiveSnow({ slot, isNightLike, hasDedicatedWeatherArt, suffix 
   return { defs, markup };
 }
 
+// 提交脉搏 4 档视觉系数：由近期真实提交间隔联动茶杯热气浓度、飘散节奏与夜间台灯暖光（resting 仍保留一丝极淡余温）
+const ACTIVITY_VISUAL_PROFILES = {
+  warm: { steamOpacity: 1.0, steamSpeed: 0.88, lampOpacity: 1.12, lampRadius: 43 },
+  steady: { steamOpacity: 0.82, steamSpeed: 1.0, lampOpacity: 1.0, lampRadius: 38 },
+  quiet: { steamOpacity: 0.54, steamSpeed: 1.18, lampOpacity: 0.84, lampRadius: 34 },
+  resting: { steamOpacity: 0.30, steamSpeed: 1.38, lampOpacity: 0.68, lampRadius: 30 },
+};
+
+function resolveActivityVisual(activityState) {
+  return ACTIVITY_VISUAL_PROFILES[activityState] ?? ACTIVITY_VISUAL_PROFILES.steady;
+}
+
 /**
- * 构建室内热茶杯口的轻柔上升热气动效（有一点呼吸感即可，不抢主体）：
+ * 构建室内热茶杯口的轻柔上升热气动效（随提交脉搏调节浓淡与节奏，resting 仍保留一丝极淡余温）：
  * - 按实测 4 套网格坐标精准锚定杯口中心；
  * - 仅使用纯 translate + opacity（避免 scaleX 引起锚点偏移），并预留充足高斯滤镜边界防止上升被裁切。
  */
-function buildMugSteamLayer({ slot, isNightLike, suffix }) {
+function buildMugSteamLayer({ slot, isNightLike, suffix, activityState = "steady" }) {
   const steamGradId = `wx-steam-grad-${suffix}`;
   const steamBlurId = `wx-steam-blur-${suffix}`;
+  const visual = resolveActivityVisual(activityState);
 
   // 实测杯口锚点（x: 杯口中心, y: 杯口上沿）
   const anchor =
@@ -548,10 +580,12 @@ function buildMugSteamLayer({ slot, isNightLike, suffix }) {
         ? { x: 614, y: 156, h: 28 }
         : { x: 636, y: 141, h: 28 };
 
-  // 暗色夜图用暖灯映出的米白热气；浅色水彩纸面用略带对比度的柔雾灰白，确保轻柔可见
+  // 暗色夜图用暖灯映出的米白热气；浅色水彩纸面用略带对比度的柔雾灰白，并叠加提交脉搏浓淡系数
   const steamColor = isNightLike ? "#fff3dc" : "#c7c0b4";
-  const peakOpacity = isNightLike ? "0.78" : "0.62";
-  const midOpacity = isNightLike ? "0.42" : "0.34";
+  const basePeak = isNightLike ? 0.78 : 0.62;
+  const baseMid = isNightLike ? 0.42 : 0.34;
+  const peakOpacity = (basePeak * visual.steamOpacity).toFixed(2);
+  const midOpacity = (baseMid * visual.steamOpacity).toFixed(2);
 
   const defs = `<linearGradient id="${steamGradId}" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="${steamColor}" stop-opacity="0" />
@@ -564,26 +598,27 @@ function buildMugSteamLayer({ slot, isNightLike, suffix }) {
     </filter>`;
 
   const { x, y, h } = anchor;
+  const speed = visual.steamSpeed;
   const wisps = [
     {
       d: `M${x - 4},${y} C${x - 9},${y - h * 0.36} ${x + 4},${y - h * 0.68} ${x - 2},${y - h}`,
       w: 3.0,
       cls: "wx-steam-a",
-      dur: 4.4,
+      dur: Number((4.4 * speed).toFixed(2)),
       delay: -0.8,
     },
     {
       d: `M${x + 3},${y - 1} C${x + 8},${y - h * 0.38} ${x - 3},${y - h * 0.72} ${x + 3},${y - h * 1.04}`,
       w: 2.6,
       cls: "wx-steam-b",
-      dur: 5.5,
+      dur: Number((5.5 * speed).toFixed(2)),
       delay: -2.9,
     },
     {
       d: `M${x},${y - 2} C${x - 4},${y - h * 0.42} ${x + 5},${y - h * 0.78} ${x - 1},${y - h * 0.94}`,
       w: 3.4,
       cls: "wx-steam-a",
-      dur: 6.7,
+      dur: Number((6.7 * speed).toFixed(2)),
       delay: -4.6,
     },
   ];
@@ -595,9 +630,10 @@ function buildMugSteamLayer({ slot, isNightLike, suffix }) {
     )
     .join("\n    ");
 
+  const resolvedState = ACTIVITY_VISUAL_PROFILES[activityState] ? activityState : "steady";
   return {
     defs,
-    markup: `<g filter="url(#${steamBlurId})" aria-hidden="true">
+    markup: `<g filter="url(#${steamBlurId})" data-activity="${resolvedState}" aria-hidden="true">
     ${paths}
   </g>`,
   };
@@ -613,6 +649,7 @@ export function renderWeatherOverlay({
   theme = "dark",
   hasDedicatedPeriodArt = false,
   hasDedicatedWeatherArt = false,
+  activityState = "steady",
 } = {}) {
   const isNightLike = timePeriod === "night" || timePeriod === "dusk";
   const suffix = `${slot}-${theme}`;
@@ -784,20 +821,24 @@ export function renderWeatherOverlay({
       .join("\n    ");
   }
 
-  // 深夜/黄昏书桌台灯灯泡处柔和呼吸暖光（校准至灯芯中心 720,30 与桌面柔光反照）
+  // 深夜/黄昏书桌台灯灯泡处柔和呼吸暖光（随提交脉搏微调光晕半径与暖度）
+  const activityVisual = resolveActivityVisual(activityState);
   let lampGlowMarkup = "";
   if (slot === "footer" && isNightLike) {
     const lampGradId = `footer-lamp-glow-${theme}`;
+    const coreOp = Math.min(0.96, 0.88 * activityVisual.lampOpacity).toFixed(2);
+    const midOp = Math.min(0.42, 0.28 * activityVisual.lampOpacity).toFixed(2);
+    const deskOp = Math.min(0.30, 0.22 * activityVisual.lampOpacity).toFixed(2);
     extraDefs += `<radialGradient id="${lampGradId}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffd996" stop-opacity="0.88" />
-      <stop offset="55%" stop-color="#e6a96b" stop-opacity="0.28" />
+      <stop offset="0%" stop-color="#ffd996" stop-opacity="${coreOp}" />
+      <stop offset="55%" stop-color="#e6a96b" stop-opacity="${midOp}" />
       <stop offset="100%" stop-color="#e6a96b" stop-opacity="0" />
     </radialGradient>`;
-    lampGlowMarkup = `<circle class="wx-lamp" cx="720" cy="30" r="38" fill="url(#${lampGradId})" />
-  <ellipse class="wx-lamp" cx="716" cy="76" rx="52" ry="18" fill="url(#${lampGradId})" style="opacity:0.22" />`;
+    lampGlowMarkup = `<circle class="wx-lamp" cx="720" cy="30" r="${activityVisual.lampRadius}" fill="url(#${lampGradId})" />
+  <ellipse class="wx-lamp" cx="716" cy="76" rx="52" ry="18" fill="url(#${lampGradId})" style="opacity:${deskOp}" />`;
   }
 
-  const steamLayer = buildMugSteamLayer({ slot, isNightLike, suffix });
+  const steamLayer = buildMugSteamLayer({ slot, isNightLike, suffix, activityState });
   extraDefs += `\n    ${steamLayer.defs}`;
 
   return {

@@ -16,6 +16,12 @@ test("resolveTimePeriod maps UTC timestamps to Beijing dawn/day/dusk/night", () 
   assert.equal(resolveTimePeriod(new Date("2026-12-15T05:00:00Z")), "day");   // 13:00 UTC+8
   assert.equal(resolveTimePeriod(new Date("2026-12-15T10:30:00Z")), "dusk");  // 18:30 UTC+8
   assert.equal(resolveTimePeriod(new Date("2026-12-15T15:00:00Z")), "night"); // 23:00 UTC+8
+
+  // 按泰安冬季真实日出（07:14）/日落（17:02）动态划分
+  const winterSun = { sunriseHour: 7.2333, sunsetHour: 17.0333 };
+  assert.equal(resolveTimePeriod(new Date("2026-12-14T23:15:00Z"), winterSun), "dawn");  // 07:15 UTC+8
+  assert.equal(resolveTimePeriod(new Date("2026-12-15T09:10:00Z"), winterSun), "dusk");  // 17:10 UTC+8
+  assert.equal(resolveTimePeriod(new Date("2026-12-15T10:30:00Z"), winterSun), "night"); // 18:30 UTC+8（冬季日落后已入夜）
 });
 
 test("classifyWeatherKind maps WMO codes into 5 visual weather layers", () => {
@@ -74,6 +80,25 @@ test("renderWeatherOverlay outputs clipped animations with reduced-motion fallba
   });
   assert.match(dawnRain.defs, /dawn-tint-hero/);
   assert.doesNotMatch(dayRain.defs, /dawn-tint-hero/);
+
+  // 提交脉搏联动茶杯热气与台灯光晕：resting 仍保留一丝极淡余温，warm 更明朗
+  const warmFooter = renderWeatherOverlay({
+    slot: "footer",
+    timePeriod: "night",
+    weatherKind: "clear",
+    activityState: "warm",
+  });
+  const restingFooter = renderWeatherOverlay({
+    slot: "footer",
+    timePeriod: "night",
+    weatherKind: "clear",
+    activityState: "resting",
+  });
+  assert.match(warmFooter.markup, /data-activity="warm"/);
+  assert.match(warmFooter.markup, /r="43"/);
+  assert.match(restingFooter.markup, /data-activity="resting"/);
+  assert.match(restingFooter.markup, /class="wx-steam /);
+  assert.match(restingFooter.markup, /r="30"/);
 });
 
 test("resolveSceneAsset prioritizes exact period+weather > bucket+weather > period > base", async () => {

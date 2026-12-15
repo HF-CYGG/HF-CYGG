@@ -78,6 +78,18 @@
   </samp>
 </p>
 
+<!-- GUESTBOOK_DRAWER:START -->
+<details>
+<summary>泰安 3D 实景风场与纸条（泰山高程 · 真实路网 · 实时风场）</summary>
+<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/guestbook-constellation-dark.svg" />
+  <source media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)" srcset="./assets/generated/guestbook-constellation-light.svg" />
+  <img width="100%" src="./assets/generated/guestbook-constellation-light.svg" alt="泰安 3D 实景风场与访客纸条" />
+</picture>
+</details>
+<!-- GUESTBOOK_DRAWER:END -->
+
 <p align="center">
   <samp>
     <a href="https://hf-cygg.github.io/Noctis-Portfolio/">Portfolio</a>&emsp;

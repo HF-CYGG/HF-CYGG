@@ -1,7 +1,13 @@
 {
   "profileStatus": "漫漫长夜",
-  "footerSubline": "最近更新于 Y-Link（2026-11-22），近期约 34% 的提交在深夜。",
+  "footerSubline": "上次落笔在 Y-Link（2026-11-22），夜喵正在窗边打盹。",
   "weatherNote": "泰安 07:54 · 晴 -5°C",
+  "solarTerm": "大雪",
   "timePeriod": "dawn",
-  "weatherKind": "clear"
+  "weatherKind": "clear",
+  "windSpeed": null,
+  "windDirection": null,
+  "sunrise": "07:15",
+  "sunset": "16:58",
+  "activityState": "resting"
 }
