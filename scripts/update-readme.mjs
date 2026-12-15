@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 
 import { computeSolarTerm, resolveSunTimes } from "./almanac.mjs";
+import { collectAllReposActivity } from "./commit-collector.mjs";
 import {
   FEATURED_PROJECTS,
   writeFeaturedProjectCards,
@@ -33,16 +34,6 @@ const GENERATED_DIR = "assets/generated";
 const RECENT_COMMITS_CARD_PATH = `${GENERATED_DIR}/recent-project-commits.svg`;
 const PROJECT_PULSE_CARD_PATH = `${GENERATED_DIR}/project-pulse.svg`;
 
-const TRACKED_REPOS = [
-  "HF-CYGG/Dawn-Course",
-  "HF-CYGG/Y-Link",
-  "HF-CYGG/LumaSR",
-  "HF-CYGG/EquipTrack",
-  "HF-CYGG/CtxSift",
-  "HF-CYGG/qq-emote-deck",
-  "HF-CYGG/InfraCount",
-];
-
 const EXCLUDED_REPOS = new Set([`${USERNAME}/${USERNAME}`]);
 
 const token = process.env.GITHUB_TOKEN;
@@ -56,75 +47,14 @@ if (token) {
   headers.Authorization = `Bearer ${token}`;
 }
 
-async function githubFetch(url) {
-  const res = await fetch(url, { headers });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`GitHub API failed: ${res.status} ${url}\n${text}`);
-  }
-
-  return res;
-}
-
-async function githubGet(url) {
-  const res = await githubFetch(url);
-  return res.json();
-}
-
-function shortMessage(message) {
-  return message.split("\n")[0].trim();
-}
-
-/**
- * 利用 per_page=1 的 Link 响应头精确读取仓库默认分支的真实总提交数。
- */
-async function getTotalCommitCount(repoFullName) {
-  const res = await githubFetch(
-    `https://api.github.com/repos/${repoFullName}/commits?per_page=1`
-  );
-  const linkHeader = res.headers.get("link") ?? "";
-  const lastMatch = linkHeader.match(/[?&]page=(\d+)>;\s*rel="last"/);
-  if (lastMatch) {
-    return Number(lastMatch[1]);
-  }
-  const items = await res.json();
-  return Array.isArray(items) ? items.length : 0;
-}
-
-async function getTrackedRepos() {
-  const repos = await githubGet(
-    `https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=pushed`
-  );
-
-  const repoByFullName = new Map(
-    repos
-      .filter((repo) => !repo.fork && !repo.archived && !EXCLUDED_REPOS.has(repo.full_name))
-      .map((repo) => [repo.full_name, repo])
-  );
-
-  return TRACKED_REPOS
-    .map((fullName) => repoByFullName.get(fullName))
-    .filter(Boolean);
-}
-
-async function getRecentCommits(repoFullName) {
-  // 每个仓库取最近 30 条提交，让 24 小时作息丝带样本更平滑，且不增加请求次数
-  const commits = await githubGet(
-    `https://api.github.com/repos/${repoFullName}/commits?author=${USERNAME}&per_page=30`
-  );
-
-  return commits.map((item) => ({
-    repo: repoFullName,
-    sha: item.sha,
-    message: shortMessage(item.commit.message),
-    date: item.commit.committer.date,
-  }));
-}
-
 async function main() {
-  const [repos, weather, profileStatus, releasePairs] = await Promise.all([
-    getTrackedRepos(),
+  const [activity, weather, profileStatus, releasePairs] = await Promise.all([
+    collectAllReposActivity({
+      username: USERNAME,
+      token,
+      headers,
+      excludedRepos: EXCLUDED_REPOS,
+    }),
     fetchTaianWeather(),
     fetchProfileStatus(USERNAME, token),
     Promise.all(
@@ -136,32 +66,16 @@ async function main() {
   ]);
 
   const releases = Object.fromEntries(releasePairs.filter(([, tag]) => Boolean(tag)));
+  const { allCommits, repoStats, totalReposScanned, totalBranchesScanned, source } =
+    activity;
+  console.log(
+    `Collected ${allCommits.length} unique commits across ${totalReposScanned} repos / ${totalBranchesScanned} branches via ${source}.`
+  );
 
-  const allCommits = [];
-  const repoStats = [];
+  // 24 小时昼夜星轨与深夜占比聚焦最近 200 条真实提交，避免多年前的冷门仓库稀释近期节律
+  const rhythmCommits = allCommits.slice(0, 200);
 
-  for (const repo of repos) {
-    try {
-      const [commits, totalCommits] = await Promise.all([
-        getRecentCommits(repo.full_name),
-        getTotalCommitCount(repo.full_name).catch(() => null),
-      ]);
-      repoStats.push({
-        name: repo.full_name,
-        count: totalCommits ?? commits.length,
-        stars: repo.stargazers_count ?? 0,
-        language: repo.language ?? null,
-        pushedAt: repo.pushed_at,
-      });
-      allCommits.push(...commits);
-    } catch (error) {
-      console.warn(`Skip ${repo.full_name}: ${error.message}`);
-    }
-  }
-
-  allCommits.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-  const activeRepos = repoStats.sort((a, b) => {
+  const activeRepos = [...repoStats].sort((a, b) => {
     const scoreA = a.stars * 20 + a.count;
     const scoreB = b.stars * 20 + b.count;
     return scoreB - scoreA;
@@ -169,7 +83,7 @@ async function main() {
 
   const now = new Date();
   const updatedAt = now.toISOString().replace("T", " ").slice(0, 16) + " UTC";
-  const nightSummary = summarizeNightShift(allCommits, now);
+  const nightSummary = summarizeNightShift(rhythmCommits, now);
   const footerSubline = formatNightSubline(nightSummary);
   const activityState = nightSummary?.activityState ?? "resting";
   const weatherNote = formatWeatherNote(weather, now);
@@ -195,7 +109,7 @@ async function main() {
       PROJECT_PULSE_CARD_PATH,
       renderProjectPulseCard(activeRepos, { updatedAt })
     ),
-    writeNightRhythmSvgs(allCommits, undefined, {
+    writeNightRhythmSvgs(rhythmCommits, undefined, {
       now,
       timePeriod,
       weatherKind,

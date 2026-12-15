@@ -1,6 +1,6 @@
 <svg id="gh-dark-mode-only" xmlns="http://www.w3.org/2000/svg" width="560" height="248" viewBox="0 0 560 248" role="img" aria-labelledby="title description">
   <title id="title">近期提交</title>
-  <desc id="description">Across tracked public repositories, filtered for meaningful commits.</desc>
+  <desc id="description">Across all public repositories and branches, filtered for meaningful commits.</desc>
   <style>
     .card { fill: #faf9f5; stroke: #e2dfd6; }
     .divider { fill: #ece8df; }
@@ -61,28 +61,28 @@
   <text class="meta" x="540" y="29" text-anchor="end">跨项目精选 · 6 条</text>
   <rect class="divider" x="20" y="42" width="520" height="1" />
   <rect class="badge-warm" x="20" y="52.5" width="102" height="19" rx="5" />
-  <text class="badge-warm-text" x="71" y="65.5" text-anchor="middle">Y-Link</text>
-  <text class="body" x="134" y="66">docs: 更新 v1.6.00.00 版本发布历史与更新日志</text>
-  <text class="meta" x="540" y="66" text-anchor="end">26-11-22</text>
+  <text class="badge-warm-text" x="71" y="65.5" text-anchor="middle">DawnCourse-se…</text>
+  <text class="body" x="134" y="66">perf(ci): 合并单次构建并发推 GHCR 与 ACR、直连…</text>
+  <text class="meta" x="540" y="66" text-anchor="end">26-12-14</text>
   <rect class="badge" x="20" y="79.5" width="102" height="19" rx="5" />
-  <text class="badge-text" x="71" y="92.5" text-anchor="middle">LumaSR</text>
-  <text class="body" x="134" y="93">docs: README 图标改为圆角</text>
-  <text class="meta" x="540" y="93" text-anchor="end">26-10-25</text>
+  <text class="badge-text" x="71" y="92.5" text-anchor="middle">Dawn-Course</text>
+  <text class="body" x="134" y="93">feat(update): 支持多源分发、断点续传与全自动发…</text>
+  <text class="meta" x="540" y="93" text-anchor="end">26-12-14</text>
   <rect class="badge" x="20" y="106.5" width="102" height="19" rx="5" />
-  <text class="badge-text" x="71" y="119.5" text-anchor="middle">EquipTrack</text>
-  <text class="body" x="134" y="120">docs(部署): 文档指向服务端仓库</text>
-  <text class="meta" x="540" y="120" text-anchor="end">26-09-10</text>
+  <text class="badge-text" x="71" y="119.5" text-anchor="middle">Y-Link</text>
+  <text class="body" x="134" y="120">fix(client): 手机端商品大厅排序切换时保留卡片…</text>
+  <text class="meta" x="540" y="120" text-anchor="end">26-11-22</text>
   <rect class="badge" x="20" y="133.5" width="102" height="19" rx="5" />
-  <text class="badge-text" x="71" y="146.5" text-anchor="middle">Dawn-Course</text>
-  <text class="body" x="134" y="147">chore(release): 准备 v1.0.6.1 客户端发布</text>
-  <text class="meta" x="540" y="147" text-anchor="end">26-09-03</text>
+  <text class="badge-text" x="71" y="146.5" text-anchor="middle">LumaSR</text>
+  <text class="body" x="134" y="147">docs: README 图标改为圆角</text>
+  <text class="meta" x="540" y="147" text-anchor="end">26-10-25</text>
   <rect class="badge" x="20" y="160.5" width="102" height="19" rx="5" />
-  <text class="badge-text" x="71" y="173.5" text-anchor="middle">qq-emote-deck</text>
-  <text class="body" x="134" y="174">fix: 修复会话发送与面板交互异常</text>
-  <text class="meta" x="540" y="174" text-anchor="end">26-07-20</text>
+  <text class="badge-text" x="71" y="173.5" text-anchor="middle">HF-CYGG-equip…</text>
+  <text class="body" x="134" y="174">fix(部署): 给默认网络显式配置子网</text>
+  <text class="meta" x="540" y="174" text-anchor="end">26-09-10</text>
   <rect class="badge" x="20" y="187.5" width="102" height="19" rx="5" />
-  <text class="badge-text" x="71" y="200.5" text-anchor="middle">CtxSift</text>
-  <text class="body" x="134" y="201">chore: 收口 v1.1.0-alpha 发布候选闭环文档与验…</text>
-  <text class="meta" x="540" y="201" text-anchor="end">26-07-07</text>
-  <text class="meta" x="20" y="233">Synced 2026-12-15 01:08 UTC</text>
+  <text class="badge-text" x="71" y="200.5" text-anchor="middle">EquipTrack</text>
+  <text class="body" x="134" y="201">docs(部署): 文档指向服务端仓库</text>
+  <text class="meta" x="540" y="201" text-anchor="end">26-09-10</text>
+  <text class="meta" x="20" y="233">Synced 2026-12-15 09:27 UTC</text>
 </svg>

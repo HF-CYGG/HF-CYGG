@@ -236,7 +236,7 @@ export function renderRecentCommitsCard(commits, { updatedAt }) {
 
   return renderCard({
     title: "近期提交",
-    description: "Across tracked public repositories, filtered for meaningful commits.",
+    description: "Across all public repositories and branches, filtered for meaningful commits.",
     headerMeta: `跨项目精选 · ${visibleCommits.length} 条`,
     rows,
     footer: `Synced ${updatedAt}`,
@@ -286,7 +286,7 @@ export function renderProjectPulseCard(repos, { updatedAt }) {
 
   return renderCard({
     title: "项目脉搏",
-    description: "Total commits, stars, primary languages, and recent push dates across tracked repositories.",
+    description: "Total commits, stars, primary languages, and latest commit dates across all public repositories.",
     headerMeta: "累计提交与 Stars",
     rows,
     footer: `Synced ${updatedAt}`,
