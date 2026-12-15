@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="342" viewBox="0 0 840 342" role="img" aria-labelledby="title description">
   <title id="title">泰安 3D 实景风场与路过纸条</title>
-  <desc id="description">泰安 3D 真实高程与路网风场：实况 东北风 7 km/h · 等待第一盏灯 · 3D DEM 118–1492m · OSM 泰安路网 · TAIAN 36.19°N 117.12°E · 大雪</desc>
+  <desc id="description">泰安 3D 真实高程与路网风场：实况 东北风 6 km/h · 等待第一盏灯 · 3D DEM 118–1492m · OSM 泰安路网 · TAIAN 36.19°N 117.12°E · 大雪</desc>
   <defs>
     <clipPath id="gb-plate-clip-light">
       <rect x="18" y="38" width="804" height="288" rx="6" />
@@ -112,7 +112,7 @@
   <!-- 顶部标题与实时风场/访客统计 -->
   <text class="heading" x="24" y="25">泰安实景风场</text>
   <text class="subtitle" x="114" y="24.6">泰山 3D 真实高程 · OSM 泰安路网 · 实时地形绕流</text>
-  <text class="meta" x="816" y="25" text-anchor="end">实况 东北风 7 km/h · 等待第一盏灯</text>
+  <text class="meta" x="816" y="25" text-anchor="end">实况 东北风 6 km/h · 等待第一盏灯</text>
 
   <!-- 804x288 3D 泰山与泰安实景风场画框 -->
   <g clip-path="url(#gb-plate-clip-light)">
@@ -170,7 +170,7 @@
       <g transform="rotate(215 707 71)">
         <path d="M707,63.5 L710.2,76.5 L707,73.6 L703.8,76.5 Z" fill="#2563eb" />
       </g>
-      <text class="hud-speed" x="728" y="67">东北风 7 km/h</text>
+      <text class="hud-speed" x="728" y="67">东北风 6 km/h</text>
       <text class="hud-sub" x="728" y="76">实时风场 · 微风</text>
       <rect x="728" y="79" width="17" height="3.2" rx="1.6" fill="#3b82f6" opacity="0.95" /><rect x="747" y="79" width="17" height="3.2" rx="1.6" fill="#0284c7" opacity="0.24" /><rect x="766" y="79" width="17" height="3.2" rx="1.6" fill="#0d9488" opacity="0.24" /><rect x="785" y="79" width="17" height="3.2" rx="1.6" fill="#d97706" opacity="0.24" />
     </g>

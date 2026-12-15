@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" role="img" aria-labelledby="title description">
   <title id="title">漫漫长夜，慢慢写代码。</title>
-  <desc id="description">漫漫长夜，慢慢写代码。 最近更新于 DawnCourse-server（2026-12-14），近期约 49% 的提交在深夜。 泰安 17:27 · 阴 -2°C · 大雪 路过可以点亮这盏灯，或留一句纸条</desc>
+  <desc id="description">漫漫长夜，慢慢写代码。 最近更新于 DawnCourse-server（2026-12-14），近期约 49% 的提交在深夜。 泰安 17:43 · 阴 -3°C · 大雪 路过可以点亮这盏灯，或留一句纸条</desc>
   <defs>
     <clipPath id="footer-clip-light">
       <rect x="0.5" y="0.5" width="839" height="151" rx="10" />
@@ -164,7 +164,7 @@
   <rect class="frame-border" x="0.5" y="0.5" width="839" height="151" rx="10" />
 
   <rect class="rule" x="36" y="34" width="22" height="2" rx="1" />
-  <text class="weather" x="68" y="38">泰安 17:27 · 阴 -2°C · 大雪</text>
+  <text class="weather" x="68" y="38">泰安 17:43 · 阴 -3°C · 大雪</text>
   <text class="headline" x="36" y="68">漫漫长夜，慢慢写代码。</text>
   <text class="subline" x="36" y="94">最近更新于 DawnCourse-server（2026-12-14），近期约 49% 的提交在深夜。</text>
   <text class="lamp" x="36" y="122">路过可以点亮这盏灯，或留一句纸条</text>
