@@ -1,13 +1,13 @@
 {
   "profileStatus": "漫漫长夜",
   "footerSubline": "上次落笔在 Y-Link（2026-11-22），夜喵正在窗边打盹。",
-  "weatherNote": "泰安 07:54 · 晴 -5°C",
+  "weatherNote": "泰安 09:08 · 晴 -4°C",
   "solarTerm": "大雪",
-  "timePeriod": "dawn",
+  "timePeriod": "day",
   "weatherKind": "clear",
-  "windSpeed": null,
-  "windDirection": null,
-  "sunrise": "07:15",
+  "windSpeed": 9.8,
+  "windDirection": 28,
+  "sunrise": "07:14",
   "sunset": "16:58",
   "activityState": "resting"
 }
