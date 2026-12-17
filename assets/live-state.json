@@ -1,13 +1,13 @@
 {
   "profileStatus": "漫漫长夜",
   "footerSubline": "最近更新于 DawnCourse-server（2026-12-14），这几天没怎么动键盘。",
-  "weatherNote": "泰安 22:02 · 多云 -1°C",
+  "weatherNote": "泰安 03:33 · 阴 -2°C",
   "solarTerm": "大雪",
   "timePeriod": "night",
   "weatherKind": "cloudy",
-  "windSpeed": 4.7,
-  "windDirection": 16,
+  "windSpeed": 13.2,
+  "windDirection": 46,
   "sunrise": "07:16",
-  "sunset": "16:58",
+  "sunset": "16:59",
   "activityState": "quiet"
 }
