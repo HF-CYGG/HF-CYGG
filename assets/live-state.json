@@ -1,12 +1,12 @@
 {
   "profileStatus": "漫漫长夜",
   "footerSubline": "最近更新于 DawnCourse-server（2026-12-14），近期约 49% 的提交在深夜。",
-  "weatherNote": "泰安 02:42 · 晴 -4°C",
+  "weatherNote": "泰安 08:46 · 晴 -2°C",
   "solarTerm": "大雪",
-  "timePeriod": "night",
+  "timePeriod": "dawn",
   "weatherKind": "clear",
-  "windSpeed": 4.1,
-  "windDirection": 257,
+  "windSpeed": 4.6,
+  "windDirection": 234,
   "sunrise": "07:16",
   "sunset": "16:58",
   "activityState": "steady"
