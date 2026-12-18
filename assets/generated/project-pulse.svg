@@ -79,7 +79,7 @@
   <rect class="track" x="154" y="113" width="152" height="4.5" rx="2.25" />
   <rect class="bar" x="154" y="113" width="49" height="4.5" rx="2.25" />
   <text class="meta" x="390" y="120" text-anchor="end">157 commits</text>
-  <text class="stars warm" x="456" y="120" text-anchor="end">★ 19</text>
+  <text class="stars warm" x="456" y="120" text-anchor="end">★ 18</text>
   <text class="meta" x="540" y="120" text-anchor="end">26-10-26</text>
   <circle cx="24" cy="143" r="3.2" fill="#F1E05A" />
   <text class="project" x="35" y="147">DawnCourse-serv…</text>
@@ -102,5 +102,5 @@
   <text class="meta" x="390" y="201" text-anchor="end">93 commits</text>
   <text class="stars warm" x="456" y="201" text-anchor="end">★ 1</text>
   <text class="meta" x="540" y="201" text-anchor="end">26-08-23</text>
-  <text class="meta" x="20" y="233">Synced 2026-12-18 10:58 UTC</text>
+  <text class="meta" x="20" y="233">Synced 2026-12-18 16:41 UTC</text>
 </svg>
