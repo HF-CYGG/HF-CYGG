@@ -19,8 +19,8 @@
     
     <linearGradient id="wx-steam-grad-hero-dark" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#fff3dc" stop-opacity="0" />
-      <stop offset="25%" stop-color="#fff3dc" stop-opacity="0.42" />
-      <stop offset="68%" stop-color="#fff3dc" stop-opacity="0.23" />
+      <stop offset="25%" stop-color="#fff3dc" stop-opacity="0.78" />
+      <stop offset="68%" stop-color="#fff3dc" stop-opacity="0.42" />
       <stop offset="100%" stop-color="#fff3dc" stop-opacity="0" />
     </linearGradient>
     <filter id="wx-steam-blur-hero-dark" x="-120%" y="-160%" width="340%" height="420%">
@@ -150,10 +150,10 @@
     <path class="wx-star" d="M652,16 Q652,18 654,18 Q652,18 652,20 Q652,18 650,18 Q652,18 652,16 Z" fill="#eef5ff" style="animation-duration:6.1s;animation-delay:-3.7s" />
     <path class="wx-star" d="M726,18.3 Q726,20 727.7,20 Q726,20 726,21.7 Q726,20 724.3,20 Q726,20 726,18.3 Z" fill="#ffe9c4" style="animation-duration:4.9s;animation-delay:-2.1s" />
   </g>
-  <g filter="url(#wx-steam-blur-hero-dark)" data-activity="quiet" aria-hidden="true">
-    <path class="wx-steam wx-steam-a" d="M610,156 C605,145.92 618,136.96 612,128" fill="none" stroke="url(#wx-steam-grad-hero-dark)" stroke-width="3" stroke-linecap="round" style="animation-duration:5.19s;animation-delay:-0.8s" />
-    <path class="wx-steam wx-steam-b" d="M617,155 C622,145.36 611,135.84 617,126.88" fill="none" stroke="url(#wx-steam-grad-hero-dark)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:6.49s;animation-delay:-2.9s" />
-    <path class="wx-steam wx-steam-a" d="M614,154 C610,144.24 619,134.16 613,129.68" fill="none" stroke="url(#wx-steam-grad-hero-dark)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:7.91s;animation-delay:-4.6s" />
+  <g filter="url(#wx-steam-blur-hero-dark)" data-activity="warm" aria-hidden="true">
+    <path class="wx-steam wx-steam-a" d="M610,156 C605,145.92 618,136.96 612,128" fill="none" stroke="url(#wx-steam-grad-hero-dark)" stroke-width="3" stroke-linecap="round" style="animation-duration:3.87s;animation-delay:-0.8s" />
+    <path class="wx-steam wx-steam-b" d="M617,155 C622,145.36 611,135.84 617,126.88" fill="none" stroke="url(#wx-steam-grad-hero-dark)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:4.84s;animation-delay:-2.9s" />
+    <path class="wx-steam wx-steam-a" d="M614,154 C610,144.24 619,134.16 613,129.68" fill="none" stroke="url(#wx-steam-grad-hero-dark)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:5.9s;animation-delay:-4.6s" />
   </g>
   
     <rect x="0" y="0" width="840" height="210" fill="url(#hero-scrim-dark)" />
