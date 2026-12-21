@@ -60,20 +60,20 @@
   <text class="title" x="20" y="29">项目脉搏</text>
   <text class="meta" x="540" y="29" text-anchor="end">累计提交与 Stars</text>
   <rect class="divider" x="20" y="42" width="520" height="1" />
-  <circle cx="24" cy="62" r="3.2" fill="#3178C6" />
-  <text class="project" x="35" y="66">Y-Link</text>
+  <circle cx="24" cy="62" r="3.2" fill="#A97BFF" />
+  <text class="project" x="35" y="66">Dawn-Course</text>
   <rect class="track" x="154" y="59" width="152" height="4.5" rx="2.25" />
-  <rect class="bar-warm" x="154" y="59" width="152" height="4.5" rx="2.25" />
-  <text class="meta" x="390" y="66" text-anchor="end">1485 commits</text>
-  <text class="stars warm" x="456" y="66" text-anchor="end">★ 6</text>
-  <text class="meta" x="540" y="66" text-anchor="end">26-11-22</text>
-  <circle cx="24" cy="89" r="3.2" fill="#A97BFF" />
-  <text class="project" x="35" y="93">Dawn-Course</text>
+  <rect class="bar-warm" x="154" y="59" width="119" height="4.5" rx="2.25" />
+  <text class="meta" x="390" y="66" text-anchor="end">914 commits</text>
+  <text class="stars warm" x="456" y="66" text-anchor="end">★ 51</text>
+  <text class="meta" x="540" y="66" text-anchor="end">26-12-21</text>
+  <circle cx="24" cy="89" r="3.2" fill="#3178C6" />
+  <text class="project" x="35" y="93">Y-Link</text>
   <rect class="track" x="154" y="86" width="152" height="4.5" rx="2.25" />
-  <rect class="bar" x="154" y="86" width="95" height="4.5" rx="2.25" />
-  <text class="meta" x="390" y="93" text-anchor="end">584 commits</text>
-  <text class="stars warm" x="456" y="93" text-anchor="end">★ 51</text>
-  <text class="meta" x="540" y="93" text-anchor="end">26-12-20</text>
+  <rect class="bar" x="154" y="86" width="152" height="4.5" rx="2.25" />
+  <text class="meta" x="390" y="93" text-anchor="end">1485 commits</text>
+  <text class="stars warm" x="456" y="93" text-anchor="end">★ 6</text>
+  <text class="meta" x="540" y="93" text-anchor="end">26-11-22</text>
   <circle cx="24" cy="116" r="3.2" fill="#A97BFF" />
   <text class="project" x="35" y="120">LumaSR</text>
   <rect class="track" x="154" y="113" width="152" height="4.5" rx="2.25" />
@@ -102,5 +102,5 @@
   <text class="meta" x="390" y="201" text-anchor="end">82 commits</text>
   <text class="stars warm" x="456" y="201" text-anchor="end">★ 1</text>
   <text class="meta" x="540" y="201" text-anchor="end">26-09-10</text>
-  <text class="meta" x="20" y="233">Synced 2026-12-21 04:33 UTC</text>
+  <text class="meta" x="20" y="233">Synced 2026-12-21 12:42 UTC</text>
 </svg>
