@@ -1,13 +1,13 @@
 {
   "profileStatus": "漫漫长夜",
-  "footerSubline": "刚刚动过 Dawn-Course，杯里的茶还是热的。",
-  "weatherNote": "泰安 20:42 · 多云 0°C",
-  "solarTerm": "大雪",
+  "footerSubline": "刚刚动过 Dawn-Course-Adapters，杯里的茶还是热的。",
+  "weatherNote": "泰安 05:30 · 晴 -1°C",
+  "solarTerm": "冬至",
   "timePeriod": "night",
-  "weatherKind": "cloudy",
-  "windSpeed": 2.3,
-  "windDirection": 184,
-  "sunrise": "07:18",
+  "weatherKind": "clear",
+  "windSpeed": 1.7,
+  "windDirection": 198,
+  "sunrise": "07:19",
   "sunset": "17:00",
   "activityState": "warm"
 }
