@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" role="img" aria-labelledby="title description">
   <title id="title">漫漫长夜，慢慢写代码。</title>
-  <desc id="description">漫漫长夜，慢慢写代码。 最近更新于 Dawn-Course-Adapters（2026-12-22），近期约 52% 的提交在深夜。 泰安 19:05 · 阴 2°C · 冬至 路过可以点亮这盏灯，或留一句纸条</desc>
+  <desc id="description">漫漫长夜，慢慢写代码。 刚刚动过 Dawn-Course-Adapters，杯里的茶还是热的。 泰安 02:53 · 阴 1°C · 冬至 路过可以点亮这盏灯，或留一句纸条</desc>
   <defs>
     <clipPath id="footer-clip-light">
       <rect x="0.5" y="0.5" width="839" height="151" rx="10" />
@@ -20,14 +20,14 @@
     <filter id="wx-cloud-blur-footer-light" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="4.8" />
     </filter><radialGradient id="footer-lamp-glow-light" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffd996" stop-opacity="0.88" />
-      <stop offset="55%" stop-color="#e6a96b" stop-opacity="0.28" />
+      <stop offset="0%" stop-color="#ffd996" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#e6a96b" stop-opacity="0.31" />
       <stop offset="100%" stop-color="#e6a96b" stop-opacity="0" />
     </radialGradient>
     <linearGradient id="wx-steam-grad-footer-light" x1="0%" y1="100%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#fff3dc" stop-opacity="0" />
-      <stop offset="25%" stop-color="#fff3dc" stop-opacity="0.64" />
-      <stop offset="68%" stop-color="#fff3dc" stop-opacity="0.34" />
+      <stop offset="25%" stop-color="#fff3dc" stop-opacity="0.78" />
+      <stop offset="68%" stop-color="#fff3dc" stop-opacity="0.42" />
       <stop offset="100%" stop-color="#fff3dc" stop-opacity="0" />
     </linearGradient>
     <filter id="wx-steam-blur-footer-light" x="-120%" y="-160%" width="340%" height="420%">
@@ -152,20 +152,20 @@
     <ellipse class="wx-cloud" cx="804" cy="16" rx="30" ry="9" fill="#6f859e" opacity="0.22" filter="url(#wx-cloud-blur-footer-light)" style="animation-duration:21s;animation-delay:-5s" />
     <ellipse class="wx-cloud" cx="824" cy="26" rx="24" ry="8" fill="#6f859e" opacity="0.17" filter="url(#wx-cloud-blur-footer-light)" style="animation-duration:27s;animation-delay:-13s" />
   </g>
-  <g filter="url(#wx-steam-blur-footer-light)" data-activity="steady" aria-hidden="true">
-    <path class="wx-steam wx-steam-a" d="M685,63 C680,52.2 693,42.599999999999994 687,33" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3" stroke-linecap="round" style="animation-duration:4.4s;animation-delay:-0.8s" />
-    <path class="wx-steam wx-steam-b" d="M692,62 C697,51.6 686,41.400000000000006 692,31.799999999999997" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:5.5s;animation-delay:-2.9s" />
-    <path class="wx-steam wx-steam-a" d="M689,61 C685,50.4 694,39.599999999999994 688,34.8" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:6.7s;animation-delay:-4.6s" />
+  <g filter="url(#wx-steam-blur-footer-light)" data-activity="warm" aria-hidden="true">
+    <path class="wx-steam wx-steam-a" d="M685,63 C680,52.2 693,42.599999999999994 687,33" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3" stroke-linecap="round" style="animation-duration:3.87s;animation-delay:-0.8s" />
+    <path class="wx-steam wx-steam-b" d="M692,62 C697,51.6 686,41.400000000000006 692,31.799999999999997" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="2.6" stroke-linecap="round" style="animation-duration:4.84s;animation-delay:-2.9s" />
+    <path class="wx-steam wx-steam-a" d="M689,61 C685,50.4 694,39.599999999999994 688,34.8" fill="none" stroke="url(#wx-steam-grad-footer-light)" stroke-width="3.4" stroke-linecap="round" style="animation-duration:5.9s;animation-delay:-4.6s" />
   </g>
-  <circle class="wx-lamp" cx="720" cy="30" r="38" fill="url(#footer-lamp-glow-light)" />
-  <ellipse class="wx-lamp" cx="716" cy="76" rx="52" ry="18" fill="url(#footer-lamp-glow-light)" style="opacity:0.22" />
+  <circle class="wx-lamp" cx="720" cy="30" r="43" fill="url(#footer-lamp-glow-light)" />
+  <ellipse class="wx-lamp" cx="716" cy="76" rx="52" ry="18" fill="url(#footer-lamp-glow-light)" style="opacity:0.25" />
     <rect x="0" y="0" width="840" height="152" fill="url(#footer-scrim-light)" />
   </g>
   <rect class="frame-border" x="0.5" y="0.5" width="839" height="151" rx="10" />
 
   <rect class="rule" x="36" y="34" width="22" height="2" rx="1" />
-  <text class="weather" x="68" y="38">泰安 19:05 · 阴 2°C · 冬至</text>
+  <text class="weather" x="68" y="38">泰安 02:53 · 阴 1°C · 冬至</text>
   <text class="headline" x="36" y="68">漫漫长夜，慢慢写代码。</text>
-  <text class="subline" x="36" y="94">最近更新于 Dawn-Course-Adapters（2026-12-22），近期约 52% 的提交在深夜。</text>
+  <text class="subline" x="36" y="94">刚刚动过 Dawn-Course-Adapters，杯里的茶还是热的。</text>
   <text class="lamp" x="36" y="122">路过可以点亮这盏灯，或留一句纸条</text>
 </svg>
