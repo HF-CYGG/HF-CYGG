@@ -1,13 +1,13 @@
 {
   "profileStatus": "漫漫长夜",
-  "footerSubline": "刚刚动过 Y-Link，杯里的茶还是热的。",
-  "weatherNote": "泰安 21:17 · 阴 1°C",
+  "footerSubline": "最近更新于 Y-Link（2026-12-23），近期约 49% 的提交在深夜。",
+  "weatherNote": "泰安 03:49",
   "solarTerm": "冬至",
   "timePeriod": "night",
-  "weatherKind": "cloudy",
-  "windSpeed": 11.4,
-  "windDirection": 41,
-  "sunrise": "07:19",
-  "sunset": "17:01",
-  "activityState": "warm"
+  "weatherKind": "clear",
+  "windSpeed": null,
+  "windDirection": null,
+  "sunrise": "07:20",
+  "sunset": "17:02",
+  "activityState": "steady"
 }
