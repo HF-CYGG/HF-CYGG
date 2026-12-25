@@ -133,58 +133,58 @@ div.ellipsis {
 <div>
 <span class="progress">
 <span style="
-  background-color: #f1e05a; 
+  background-color: #000; 
   width: 38.999%;
 " class="progress-item"></span><span style="
-  background-color: #A97BFF; 
+  background-color: #000; 
   width: 25.181%;
 " class="progress-item"></span><span style="
-  background-color: #3178c6; 
+  background-color: #000; 
   width: 22.023%;
 " class="progress-item"></span><span style="
-  background-color: #41b883; 
+  background-color: #000; 
   width: 7.624%;
 " class="progress-item"></span><span style="
-  background-color: #3572A5; 
+  background-color: #000; 
   width: 1.870%;
 " class="progress-item"></span><span style="
-  background-color: #e34c26; 
+  background-color: #000; 
   width: 1.366%;
 " class="progress-item"></span><span style="
-  background-color: #f34b7d; 
+  background-color: #000; 
   width: 1.304%;
 " class="progress-item"></span><span style="
-  background-color: #b07219; 
+  background-color: #000; 
   width: 0.751%;
 " class="progress-item"></span><span style="
-  background-color: #012456; 
+  background-color: #000; 
   width: 0.412%;
 " class="progress-item"></span><span style="
-  background-color: #663399; 
+  background-color: #000; 
   width: 0.206%;
 " class="progress-item"></span><span style="
-  background-color: #89e051; 
+  background-color: #000; 
   width: 0.129%;
 " class="progress-item"></span><span style="
-  background-color: #C1F12E; 
+  background-color: #000; 
   width: 0.047%;
 " class="progress-item"></span><span style="
-  background-color: #384d54; 
+  background-color: #000; 
   width: 0.047%;
 " class="progress-item"></span><span style="
-  background-color: #F05138; 
+  background-color: #000; 
   width: 0.024%;
 " class="progress-item"></span><span style="
-  background-color: #DA3434; 
+  background-color: #000; 
   width: 0.012%;
 " class="progress-item"></span><span style="
-  background-color: #7e7eff; 
+  background-color: #000; 
   width: 0.003%;
 " class="progress-item"></span><span style="
-  background-color: #555555; 
+  background-color: #000; 
   width: 0.002%;
 " class="progress-item"></span><span style="
-  background-color: #34EB6B; 
+  background-color: #000; 
   width: 0.001%;
 " class="progress-item"></span>
 </span>
@@ -196,7 +196,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #f1e05a;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -212,7 +212,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #A97BFF;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -228,7 +228,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #3178c6;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -244,7 +244,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #41b883;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -260,7 +260,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #3572A5;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -276,7 +276,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #e34c26;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -292,7 +292,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #f34b7d;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -308,7 +308,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #b07219;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -324,7 +324,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #012456;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -340,7 +340,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #663399;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -356,7 +356,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #89e051;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -372,7 +372,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #C1F12E;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -388,7 +388,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #384d54;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -404,7 +404,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #F05138;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -420,7 +420,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #DA3434;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -436,7 +436,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #7e7eff;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -452,7 +452,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #555555;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
@@ -468,7 +468,7 @@ div.ellipsis {
   <svg 
       xmlns="http://www.w3.org/2000/svg" 
       class="octicon"
-      style="fill: #34EB6B;" 
+      style="fill: #000;" 
       viewBox="0 0 16 16" 
       version="1.1" 
       width="16" 
