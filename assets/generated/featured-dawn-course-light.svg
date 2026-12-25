@@ -21,7 +21,7 @@
   <rect class="card" x="0.5" y="0.5" width="413" height="175" rx="10" />
   <text class="title" x="20" y="34">Dawn Course</text>
   <rect class="release-bg" x="176" y="20" width="60" height="17" rx="4" />
-  <text class="release-text" x="206" y="31.5" text-anchor="middle">v1.0.6.1</text>
+  <text class="release-text" x="206" y="31.5" text-anchor="middle">v2.0.0.0</text>
   <text class="subtitle" x="20" y="53">开源 Android 课程表</text>
   <text class="body" x="20" y="79">适配新旧正方、强智与青果教务</text>
   <text class="body" x="20" y="96">本地优先，支持桌面组件与备份同步</text>
