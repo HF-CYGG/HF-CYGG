@@ -79,7 +79,7 @@
   <rect class="track" x="154" y="113" width="152" height="4.5" rx="2.25" />
   <rect class="bar" x="154" y="113" width="49" height="4.5" rx="2.25" />
   <text class="meta" x="390" y="120" text-anchor="end">157 commits</text>
-  <text class="stars warm" x="456" y="120" text-anchor="end">★ 19</text>
+  <text class="stars warm" x="456" y="120" text-anchor="end">★ 20</text>
   <text class="meta" x="540" y="120" text-anchor="end">26-10-26</text>
   <circle cx="24" cy="143" r="3.2" fill="#A97BFF" />
   <text class="project" x="35" y="147">EquipTrack</text>
@@ -102,5 +102,5 @@
   <text class="meta" x="390" y="201" text-anchor="end">82 commits</text>
   <text class="stars warm" x="456" y="201" text-anchor="end">★ 1</text>
   <text class="meta" x="540" y="201" text-anchor="end">26-09-10</text>
-  <text class="meta" x="20" y="233">Synced 2027-01-01 07:56 UTC</text>
+  <text class="meta" x="20" y="233">Synced 2027-01-01 16:28 UTC</text>
 </svg>
